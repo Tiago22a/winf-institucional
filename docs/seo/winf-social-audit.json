@@ -486,11 +486,25 @@
       "alt": "SEGURANÇA EXIGE ESPECIFICAÇÃO."
     },
     {
+      "route": "/synthwave/audio/creditos/",
+      "title": "SynthWAVE.fm · Créditos das músicas originais",
+      "ogImage": "/images/og/winf-share-synthwave-audio-creditos-1200x630-r2.jpg",
+      "topic": "WINF™",
+      "alt": "SYNTHWAVE.FM · CRÉDITOS DAS MÚSICAS"
+    },
+    {
       "route": "/synthwave/",
       "title": "SynthWAVE.fm™ — Rádio, playlists e podcasts | WINF.inc®",
       "ogImage": "/images/og/winf-share-synthwave-1200x630-r2.jpg",
       "topic": "SYNTHWAVE.fm™",
       "alt": "O SOM MUDA. A ATMOSFERA."
+    },
+    {
+      "route": "/synthwave/notas/",
+      "title": "Notas de Frequência | SynthWAVE.fm™",
+      "ogImage": "/images/og/winf-share-synthwave-notas-1200x630-r2.jpg",
+      "topic": "WINF™",
+      "alt": "NOTAS DE FREQUÊNCIA"
     }
   ],
   "excluded": [
@@ -543,11 +557,79 @@
       "reason": "noindex"
     },
     {
+      "route": "synthwave/podcasts/temporada-01/ep02-padrinho",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/podcasts/temporada-01/ep03-invisivel",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/podcasts/temporada-01/ep04-alem-da-pintura",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/podcasts/temporada-01/ep05-recomeco",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/podcasts/temporada-01/ep06-cidade",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/podcasts/temporada-01/ep07-brasil",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/podcasts/temporada-01/ep08-institute",
+      "reason": "noindex"
+    },
+    {
       "route": "synthwave/radio",
       "reason": "noindex"
     },
     {
       "route": "winf-home",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/barueri-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/campinas-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/cotia-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/indaiatuba-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/itapevi-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/jundiai-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/osasco-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/santana-de-parnaiba-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/vargem-grande-paulista-sp",
+      "reason": "noindex"
+    },
+    {
+      "route": "winf-select/cidades/vinhedo-sp",
       "reason": "noindex"
     }
   ]
