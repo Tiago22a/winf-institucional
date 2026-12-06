@@ -57,56 +57,227 @@
   <!-- <meta name="twitter:site" content="@seuperfil" /> -->
 
   <!-- ===================== DADOS ESTRUTURADOS (JSON-LD) ===================== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://winf.com.br/#website",
-        "url": "https://winf.com.br/",
-        "name": "WINF™",
-        "inLanguage": "pt-BR"
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://winf.com.br/#website",
+      "url": "https://winf.com.br/",
+      "name": "WINF™",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://winf.com.br/catalogo/#webpage",
+      "url": "https://winf.com.br/catalogo/",
+      "name": "Catálogo WINF™",
+      "description": "Catálogo oficial de películas arquitetônicas, automotivas, PPF e blindagem cerâmica WINF™.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://winf.com.br/#website"
       },
-      {
-        "@type": "CollectionPage",
-        "@id": "https://winf.com.br/catalogo/#webpage",
-        "url": "https://winf.com.br/catalogo/",
-        "name": "Catálogo WINF™",
-        "description": "Catálogo oficial de películas arquitetônicas, automotivas, PPF e blindagem cerâmica WINF™.",
-        "inLanguage": "pt-BR",
-        "isPartOf": { "@id": "https://winf.com.br/#website" },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://winf.com.br/images/og/winf-catalogo-1200x630-r2.jpg",
-          "width": 1200,
-          "height": 630
-        },
-        "mainEntity": { "@id": "https://winf.com.br/catalogo/#lista" }
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://winf.com.br/images/og/winf-catalogo-1200x630-r2.jpg",
+        "width": 1200,
+        "height": 630
       },
-      {
-        "@type": "ItemList",
-        "@id": "https://winf.com.br/catalogo/#lista",
-        "name": "Produtos WINF™",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1,  "item": { "@type": "Product", "name": "WINF™ Invisible® 70",       "description": "Nano cerâmica não metalizada, 94% de rejeição IR e 99,9% de bloqueio UV.", "brand": { "@type": "Brand", "name": "WINF™" } } },
-          { "@type": "ListItem", "position": 2,  "item": { "@type": "Product", "name": "WINF™ Invisible® 80",       "description": "Variante ultra clara com 82% de transmissão de luz.", "brand": { "@type": "Brand", "name": "WINF™" } } },
-          { "@type": "ListItem", "position": 3,  "item": { "@type": "Product", "name": "AeroCore™ Spectre",  "description": "Película de controle solar AeroCore™; disponibilidade para aplicações específicas sujeita a consulta técnica.", "brand": { "@type": "Brand", "name": "AeroCore™" } } },
-          { "@type": "ListItem", "position": 4,  "item": { "@type": "Product", "name": "WINF™ BlackPro®",           "description": "Película fumê não metalizada para privacidade e conforto térmico.", "brand": { "@type": "Brand", "name": "WINF™" } } },
-          { "@type": "ListItem", "position": 5,  "item": { "@type": "Product", "name": "WINF™ Dual Reflect®",       "description": "Película refletiva de controle solar com efeito espelho diurno.", "brand": { "@type": "Brand", "name": "WINF™" } } },
-          { "@type": "ListItem", "position": 6,  "item": { "@type": "Product", "name": "WINF™ SecurityBlinder®",    "description": "Película de segurança que retém estilhaços após a quebra do vidro.", "brand": { "@type": "Brand", "name": "WINF™" } } },
-          { "@type": "ListItem", "position": 7,  "item": { "@type": "Product", "name": "AeroCore™ Ghost",           "description": "Película automotiva tingida para conforto diário e privacidade.", "brand": { "@type": "Brand", "name": "AeroCore™" } } },
-          { "@type": "ListItem", "position": 8,  "item": { "@type": "Product", "name": "AeroCore™ Phantom",         "description": "Película automotiva de carbono estrutural, sem interferência em GPS.", "brand": { "@type": "Brand", "name": "AeroCore™" } } },
-          { "@type": "ListItem", "position": 9,  "item": { "@type": "Product", "name": "AeroCore™ Spectre",         "description": "Película automotiva nano cerâmica com 95% de rejeição IR.", "brand": { "@type": "Brand", "name": "AeroCore™" } } },
-          { "@type": "ListItem", "position": 10, "item": { "@type": "Product", "name": "AeroCore™ Wraith 70",       "description": "Película automotiva de sputtering multicamada com 98% de rejeição IR.", "brand": { "@type": "Brand", "name": "AeroCore™" } } },
-          { "@type": "ListItem", "position": 11, "item": { "@type": "Product", "name": "NeoSkin™ BKR-150 Bunker",   "description": "PPF de 150 microns com autorregeneração de micro riscos.", "brand": { "@type": "Brand", "name": "NeoSkin™" } } },
-          { "@type": "ListItem", "position": 12, "item": { "@type": "Product", "name": "NeoSkin™ APX-190 Apocalypse","description": "PPF de 190 microns, a versão mais espessa da linha NeoSkin™.", "brand": { "@type": "Brand", "name": "NeoSkin™" } } },
-          { "@type": "ListItem", "position": 13, "item": { "@type": "Product", "name": "Ceramic Armoring™",         "description": "Blindagem molecular cerâmica de dureza 9H.", "brand": { "@type": "Brand", "name": "WINF™" } } }
-        ]
+      "mainEntity": {
+        "@id": "https://winf.com.br/catalogo/#lista"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://winf.com.br/catalogo/#lista",
+      "name": "Produtos WINF™",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "WINF™ Invisible® 70",
+            "description": "Nano cerâmica não metalizada, 94% de rejeição IR e 99,9% de bloqueio UV.",
+            "brand": {
+              "@type": "Brand",
+              "name": "WINF™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "AeroCore™ Spectre",
+            "description": "Película de controle solar AeroCore™; disponibilidade para aplicações específicas sujeita a consulta técnica.",
+            "brand": {
+              "@type": "Brand",
+              "name": "AeroCore™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "WINF™ BlackPro®",
+            "description": "Película fumê não metalizada para privacidade e conforto térmico.",
+            "brand": {
+              "@type": "Brand",
+              "name": "WINF™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "WINF™ Dual Reflect®",
+            "description": "Película refletiva de controle solar com efeito espelho diurno.",
+            "brand": {
+              "@type": "Brand",
+              "name": "WINF™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "name": "WINF™ SecurityBlinder®",
+            "description": "Película de segurança que retém estilhaços após a quebra do vidro.",
+            "brand": {
+              "@type": "Brand",
+              "name": "WINF™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Product",
+            "name": "AeroCore™ Ghost",
+            "description": "Película automotiva tingida para conforto diário e privacidade.",
+            "brand": {
+              "@type": "Brand",
+              "name": "AeroCore™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Product",
+            "name": "AeroCore™ Phantom",
+            "description": "Película automotiva de carbono estrutural, sem interferência em GPS.",
+            "brand": {
+              "@type": "Brand",
+              "name": "AeroCore™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Product",
+            "name": "AeroCore™ Spectre",
+            "description": "Película automotiva nano cerâmica com 95% de rejeição IR.",
+            "brand": {
+              "@type": "Brand",
+              "name": "AeroCore™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Product",
+            "name": "AeroCore™ Wraith 70",
+            "description": "Película automotiva de sputtering multicamada com 98% de rejeição IR.",
+            "brand": {
+              "@type": "Brand",
+              "name": "AeroCore™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Product",
+            "name": "NeoSkin™ BKR-150 Bunker",
+            "description": "PPF de 150 microns com autorregeneração de micro riscos.",
+            "brand": {
+              "@type": "Brand",
+              "name": "NeoSkin™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Product",
+            "name": "NeoSkin™ APX-190 Apocalypse",
+            "description": "PPF de 190 microns, a versão mais espessa da linha NeoSkin™.",
+            "brand": {
+              "@type": "Brand",
+              "name": "NeoSkin™"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "Product",
+            "name": "Ceramic Armoring™ Ghost Liquid",
+            "description": "Revestimento nano-cerâmico com repelência à água e facilidade de limpeza conforme aplicação.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Ceramic Armoring™"
+            }
+          },
+          "position": 12
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "Product",
+            "name": "Ceramic Armoring™ Titanium Pulse",
+            "description": "Revestimento de base rígida para proteção física de alta densidade.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Ceramic Armoring™"
+            }
+          },
+          "position": 13
+        },
+        {
+          "@type": "ListItem",
+          "item": {
+            "@type": "Product",
+            "name": "Ceramic Armoring™ Mirror Velocity",
+            "description": "Acabamento cerâmico de alto brilho, repelência hidrofóbica e profundidade visual.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Ceramic Armoring™"
+            }
+          },
+          "position": 14
+        }
+      ]
+    }
+  ]
+}</script>
 
   <!-- ===================== PERFORMANCE / FONTES ===================== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2684,7 +2855,7 @@ function productLink(p) {
   const params=new URLSearchParams();
   if(CATALOG_ORIGIN)params.set('origem',CATALOG_ORIGIN);
   if(/^55\d{10,11}$/.test(PRODUCT_PARTNER))params.set('partner',PRODUCT_PARTNER);
-  const variants={'aerocore-spectre-05':'05','aerocore-spectre-15':'15','aerocore-spectre-35':'35', 'aerocore-phantom-05':'05','aerocore-phantom-15':'15','aerocore-phantom-35':'35', 'select-invisible-70':'70','select-invisible-80':'80','aerocore-ghost-05':'05','aerocore-ghost-15':'15','aerocore-ghost-35':'35','aerocore-wraith70':'70','neoskin-bunker150':'BKR-150','neoskin-apocalypse190':'APX-190'};
+  const variants={'aerocore-spectre-05':'05','aerocore-spectre-15':'15','aerocore-spectre-35':'35', 'aerocore-phantom-05':'05','aerocore-phantom-15':'15','aerocore-phantom-35':'35', 'select-invisible-70':'70','aerocore-ghost-05':'05','aerocore-ghost-15':'15','aerocore-ghost-35':'35','aerocore-wraith70':'70','neoskin-bunker150':'BKR-150','neoskin-apocalypse190':'APX-190'};
   if(variants[p.id])params.set('variant',variants[p.id]);
   return base+(params.size?'?'+params.toString():'');
 }
@@ -2719,23 +2890,6 @@ const PRODUCT_CATALOG = [
       { title: 'Zero Interferência', description: 'Construção 100% dielétrica, sem impacto em sinais Wi-Fi, GPS ou celular.', icon: 'Shield' }
     ],
     specs: { vlt: '70%', irer: '94%', tsr: '62%', thickness: '2 mil', material: 'Nano Cerâmica Não Metalizada', glareReduction: 'N/A' }
-  },
-  {
-    id: 'select-invisible-80',
-    name: 'WINF™ Invisible® 80',
-    subname: 'HT80 | Ultra Clara',
-    badge: 'MÁXIMA TRANSPARÊNCIA',
-    category: 'arch',
-    line: 'select',
-    image: '/images/invisible-poster-2.webp',
-    shortDescription: 'Variante ultra clara da linha Invisible, com 82% de transmissão de luz e alto bloqueio de calor.',
-    fullDescription: 'Tecnologia Nano Cerâmica não metalizada com a maior transparência da linha, indicada para projetos que exigem o mínimo de alteração visual possível.',
-    keyMetrics: { ir: '96%', uv: '99,9%', tser: '58%', warranty: '10 Anos' },
-    benefits: [
-      { title: 'Transparência Máxima', description: '82% de VLT, a variante mais clara da linha Invisible.', icon: 'Eye' },
-      { title: 'Conforto Térmico', description: '96% de rejeição de infravermelho sem escurecer o ambiente.', icon: 'Sun' }
-    ],
-    specs: { vlt: '82%', irer: '96%', tsr: '58%', thickness: '2 mil', material: 'Nano Cerâmica Não Metalizada', glareReduction: 'N/A' }
   },
   // Spectre pertence à AeroCore™; aparece na seleção arquitetônica como tecnologia convidada,
   // identificado pelo Ghost e com consulta de aplicação, não como produto Invisible.
@@ -3012,21 +3166,100 @@ const PRODUCT_CATALOG = [
   // CERAMIC ARMORING™
   // ==========================================
   {
-    id: 'ceramic-armoring',
-    name: 'Ceramic Armoring™',
-    subname: 'Blindagem Molecular 9H',
-    badge: 'BLINDAGEM MOLECULAR',
-    category: 'auto',
-    line: 'ceramic',
-    image: '/images/ceramic-coating-surface.svg',
-    shortDescription: 'Blindagem molecular cerâmica de dureza 9H para vidros e superfícies premium, com acabamento invisível.',
-    fullDescription: 'Camada de proteção molecular que protege contra riscos, ação química e desgaste, mantendo a superfície com acabamento invisível.',
-    keyMetrics: { ir: 'N/A', uv: 'N/A', tser: 'N/A', warranty: 'Sob Consulta' },
-    benefits: [
-      { title: 'Dureza 9H', description: 'Proteção contra riscos e desgaste do dia a dia.', icon: 'Shield' },
-      { title: 'Acabamento Invisível', description: 'Não altera a estética original da superfície.', icon: 'Eye' },
+    "id": "ceramic-ghost-liquid",
+    "name": "Ceramic Armoring™ Ghost Liquid",
+    "subname": "GHT-LIQ | Nano-Coat",
+    "badge": "PROTEÇÃO NANO-CERÂMICA",
+    "category": "auto",
+    "line": "ceramic",
+    "image": "/images/ceramic-coating-surface.svg",
+    "shortDescription": "Revestimento nano-cerâmico com repelência à água e facilidade de limpeza conforme aplicação.",
+    "fullDescription": "Revestimento nano-cerâmico com repelência à água e facilidade de limpeza conforme aplicação. A aplicação requer compatibilidade com o substrato e preparação adequada.",
+    "keyMetrics": {
+      "ir": "N/A",
+      "uv": "N/A",
+      "tser": "N/A",
+      "warranty": "Sob Consulta"
+    },
+    "benefits": [
+      {
+        "title": "Repelência à água e facilidade de limpeza",
+        "description": "Consulte a ficha técnica e a indicação profissional.",
+        "icon": "Shield"
+      }
     ],
-    specs: { vlt: 'N/A', irer: 'N/A', tsr: 'N/A', thickness: 'Nano', material: 'Blindagem Molecular Cerâmica 9H', glareReduction: 'N/A' }
+    "specs": {
+      "vlt": "N/A",
+      "irer": "N/A",
+      "tsr": "N/A",
+      "thickness": "Sob consulta",
+      "material": "Nano-Coat",
+      "glareReduction": "N/A"
+    }
+  },
+  {
+    "id": "ceramic-titanium-pulse",
+    "name": "Ceramic Armoring™ Titanium Pulse",
+    "subname": "TIT-PLS | 9H Dureza Base",
+    "badge": "BASE CERÂMICA 9H",
+    "category": "auto",
+    "line": "ceramic",
+    "image": "/images/ceramic-coating-surface.svg",
+    "shortDescription": "Revestimento de base rígida para proteção física de alta densidade.",
+    "fullDescription": "Revestimento de base rígida para proteção física de alta densidade. A aplicação requer compatibilidade com o substrato e preparação adequada.",
+    "keyMetrics": {
+      "ir": "N/A",
+      "uv": "N/A",
+      "tser": "N/A",
+      "warranty": "Sob Consulta"
+    },
+    "benefits": [
+      {
+        "title": "Base de proteção 9H",
+        "description": "Consulte a ficha técnica e a indicação profissional.",
+        "icon": "Shield"
+      }
+    ],
+    "specs": {
+      "vlt": "N/A",
+      "irer": "N/A",
+      "tsr": "N/A",
+      "thickness": "Sob consulta",
+      "material": "9H Dureza Base",
+      "glareReduction": "N/A"
+    }
+  },
+  {
+    "id": "ceramic-mirror-velocity",
+    "name": "Ceramic Armoring™ Mirror Velocity",
+    "subname": "MIR-VEL | Ceramic Top Coat",
+    "badge": "ALTO BRILHO",
+    "category": "auto",
+    "line": "ceramic",
+    "image": "/images/ceramic-coating-surface.svg",
+    "shortDescription": "Acabamento cerâmico de alto brilho, repelência hidrofóbica e profundidade visual.",
+    "fullDescription": "Acabamento cerâmico de alto brilho, repelência hidrofóbica e profundidade visual. A aplicação requer compatibilidade com o substrato e preparação adequada.",
+    "keyMetrics": {
+      "ir": "N/A",
+      "uv": "N/A",
+      "tser": "N/A",
+      "warranty": "Sob Consulta"
+    },
+    "benefits": [
+      {
+        "title": "Brilho e repelência à água",
+        "description": "Consulte a ficha técnica e a indicação profissional.",
+        "icon": "Shield"
+      }
+    ],
+    "specs": {
+      "vlt": "N/A",
+      "irer": "N/A",
+      "tsr": "N/A",
+      "thickness": "Sob consulta",
+      "material": "Ceramic Top Coat",
+      "glareReduction": "N/A"
+    }
   }
 ];
 
@@ -3065,7 +3298,6 @@ const matchesCurrentLine=p=>activeCategory==='all'||(activeCategory==='arch'&&(p
 function getProductPage(p){
   const paths={
     'select-invisible-70':'/invisible/',
-    'select-invisible-80':'/invisible/',
     'select-blackpro':'/blackpro/',
     'select-dualreflect':'/dual-reflect/',
     'select-securityblinder':'/securityblind/',
@@ -3082,7 +3314,9 @@ function getProductPage(p){
     'aerocore-wraith70':'/aerocore/wraith/',
     'neoskin-bunker150':'/aerocore/bunker/',
     'neoskin-apocalypse190':'/aerocore/apocalypse/',
-    'ceramic-armoring':'/aerocore/ceramic-armoring/'
+    'ceramic-ghost-liquid':'/aerocore/ghostliquid/',
+    'ceramic-titanium-pulse':'/aerocore/ceramic-armoring/#arsenal',
+    'ceramic-mirror-velocity':'/aerocore/ceramic-armoring/#arsenal'
   };
   return paths[p.id] || '/catalogo/';
 }
