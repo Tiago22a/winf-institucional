@@ -27,7 +27,10 @@ function renderReport(item) {
   article.append(heading, info);
   const dl = document.createElement('dl');
   const rows = [];
-  if (item.modalidade === 'importacao') rows.push(['Estoque inicial', item.saldoInicial], ['Bobinas recebidas', item.recebidas], ['Bobinas vendidas', item.vendidas], ['Estoque final', item.estoqueFinal]);
+  if (item.modalidade === 'importacao') {
+    const unit = item.unidadeEstoque === 'metros' ? ' m' : ' bobinas';
+    rows.push(['Estoque inicial', item.saldoInicial + unit], ['Entradas', item.recebidas + unit], ['Saídas', item.vendidas + unit], ['Estoque final', item.estoqueFinal + unit]);
+  }
   rows.push(['Vendas recebidas', money(item.vendasRecebidasCentavos)], ['Custos', money(item.custosCentavos)], ['Despesas e tributos', money(item.despesasCentavos)], ['Resultado apurado', money(item.resultadoCentavos)], ['Reservas', money(item.reservasCentavos)], ['Sua participação apurada', money(item.participacaoCentavos)]);
   for (const [label,value] of rows) {
     const dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -35,6 +38,33 @@ function renderReport(item) {
   }
   article.append(dl);
   return article;
+}
+
+function renderPosition(item) {
+  const article = document.createElement('article');
+  article.className = 'box';
+  const heading = document.createElement('h3');
+  heading.textContent = item.titulo;
+  const details = document.createElement('p');
+  details.textContent = [item.modalidade === 'importacao' ? 'Importação' : 'Expansão territorial', item.referencia].join(' · ');
+  const balance = document.createElement('p');
+  balance.textContent = 'Seu aporte conciliado: ' + money(item.aportadoCentavos);
+  article.append(heading, details, balance);
+  if (item.modalidade === 'importacao') {
+    const stock = document.createElement('p');
+    const format = value => Number(value).toLocaleString('pt-BR') + ' m';
+    stock.textContent = 'Lote recebido: ' + format(item.entradaMetros) + ' · Entregue pela Black Shop™: ' + format(item.saidaMetros) + ' · Saldo físico: ' + format(item.entradaMetros - item.saidaMetros);
+    article.append(stock);
+  }
+  return article;
+}
+
+function section(title, items, render) {
+  const group = document.createElement('section');
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  group.append(heading, ...items.map(render));
+  return group;
 }
 
 async function showAccount(user) {
@@ -51,18 +81,23 @@ async function showAccount(user) {
   status.textContent = 'Consultando sua carteira…';
   try {
     const token = await user.getIdToken();
-    const result = await fetch('https://winf-node.onrender.com/api/universo-dark/carteira', {
+    const get = route => fetch('https://winf-node.onrender.com/api/universo-dark/' + route, {
       headers:{ Authorization:'Bearer ' + token }, cache:'no-store', signal
     });
+    const results = await Promise.all([get('carteira'), get('posicoes')]);
     if (current !== generation) return;
-    if (!result.ok) {
+    for (const result of results) {
+      if (result.ok) continue;
       if (result.status === 403) throw Error('Esta conta ainda não foi habilitada como investidor. Entre em contato com a WINF.');
       if (result.status === 401) throw Error('Sua sessão expirou. Saia e entre novamente.');
       throw Error('O serviço de fechamentos está indisponível. Tente atualizar.');
     }
-    const data = await result.json();
+    const [data, positions] = await Promise.all(results.map(response => response.json()));
     if (current !== generation) return;
-    reports.replaceChildren(...data.fechamentos.map(renderReport));
+    const groups = [];
+    if (positions.posicoes.length) groups.push(section('Minhas operações', positions.posicoes, renderPosition));
+    if (data.fechamentos.length) groups.push(section('Fechamentos trimestrais', data.fechamentos, renderReport));
+    reports.replaceChildren(...groups);
     status.textContent = data.fechamentos.length ? 'Fechamentos publicados pela WINF.' : 'Sua carteira ainda não tem fechamentos publicados.';
   } catch (error) {
     if (current === generation) status.textContent = error instanceof TypeError ? 'Falha de conexão. Tente atualizar.' : error.message;
