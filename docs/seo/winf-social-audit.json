@@ -554,7 +554,7 @@
     },
     {
       "route": "partners/universo-dark/painel",
-      "reason": "noindex"
+      "reason": "redirecionamento"
     },
     {
       "route": "synthwave/podcasts/temporada-01/ep01-cuidar-conectar",
