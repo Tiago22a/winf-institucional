@@ -553,6 +553,10 @@
       "reason": "noindex"
     },
     {
+      "route": "partners/universo-dark/painel",
+      "reason": "noindex"
+    },
+    {
       "route": "synthwave/podcasts/temporada-01/ep01-cuidar-conectar",
       "reason": "noindex"
     },
