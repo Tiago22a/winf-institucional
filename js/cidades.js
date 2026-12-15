@@ -60,10 +60,10 @@ globalThis.WINF_CIDADES = [
     "status": "ativa",
     "siteAtivo": true,
     "tipoAtendimento": "residencial",
-    "numero": "5513981113001",
+    "numero": "5515997909049",
     "url": "/insulfilm-residencial-sorocaba-sp/",
     "instagram": "https://www.instagram.com/winfselect.sorocaba/",
-    "observacoes": "Atendimento online pela Central WINF no WhatsApp (13) 98111-3001. Agenda e instalação sob consulta.",
+    "observacoes": "Atendimento online pela Central WINF no WhatsApp (15) 99790-9049. Agenda e instalação sob consulta.",
     "disponivelParaAtivacao": false,
     "exemplo": false
   },

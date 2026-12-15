@@ -13,8 +13,9 @@ assert.equal(active.length,25,'Apenas os territórios confirmados seguem ativos;
 assert.equal(new Set(active.map(c=>c.id)).size,active.length,'Não há município ativo duplicado');
 const center13=active.filter(c=>c.numero?.startsWith('5513'));
 const center15=active.filter(c=>c.numero?.startsWith('5515'));
-assert.equal(center13.length,25,'Central comercial WINF atende as cidades ativas pelo DDD 013');
-assert.equal(center15.length,0,'Nenhuma cidade pode continuar usando o WhatsApp antigo 015');
+assert.equal(center15[0]?.id,'sorocaba-sp');
+assert.equal(center13.length,24,'Central comercial WINF atende as cidades ativas pelo DDD 013');
+assert.equal(center15.length,1,'Somente Sorocaba usa o WhatsApp 015');
 for(const city of active){
  assert.equal(typeof city.siteAtivo,'boolean','Status da página indefinido: '+city.cidade);
  assert.ok(city.url?.startsWith('/'),'URL não informada: '+city.cidade);

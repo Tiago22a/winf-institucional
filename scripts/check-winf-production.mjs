@@ -26,8 +26,8 @@ for (const origin of domains) for (const [path,name] of paths) {
     row.headers=Object.fromEntries(["age","cache-control","cf-cache-status","server","last-modified","etag","x-vercel-cache","x-github-request-id"].map(key=>[key,response.headers.get(key)]).filter(([,val])=>val!==null));
     const body=await response.text();
     row.htmlBytes=body.length;
-    row.officialWhatsapp=body.includes("wa.me/5513981113001");
-    row.legacyWhatsapp=body.includes("5515997909049");
+    row.officialWhatsapp=body.includes("wa.me/"+(name==="sorocaba"?"5515997909049":"5513981113001"));
+    row.legacyWhatsapp=name!=="sorocaba"&&name!=="home"&&body.includes("5515997909049");
     row.comingSoon=body.includes("OUTRAS 47 CIDADES EM BREVE");
     row.oldActiveClaim=body.includes("49 cidades com operação ativa");
     row.wrongCuiabaUF=/CUIABÁ\s*\/\s*SP/.test(body);

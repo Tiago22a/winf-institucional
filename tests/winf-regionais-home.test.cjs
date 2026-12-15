@@ -27,9 +27,10 @@ test("Rede territorial destaca três regiões ativas e mantém o restante em bre
     assert.ok(fs.existsSync(path.join(root,url.slice(1),"index.html")),url);
  }
 });
-test("Atendimento 013, 015 e Cuiabá usa um único WhatsApp WINF",()=>{
+test("Sorocaba usa 015 e demais cidades usam 013",()=>{
+ assert.match(byName.sorocaba,/wa\.me\/5515997909049\?text=/);
  for(const city of ["santos","guaruja","praia-grande"]){assert.match(byName[city],/wa\.me\/5513981113001\?text=/,city);assert.doesNotMatch(byName[city],/5515997909049/,city)}
- for(const city of ["sorocaba","pilar-do-sul","cuiaba"]){assert.match(byName[city],/wa\.me\/5513981113001\?text=/,city);assert.doesNotMatch(byName[city],/5515997909049/,city)}
+ for(const city of ["pilar-do-sul","cuiaba"]){assert.match(byName[city],/wa\.me\/5513981113001\?text=/,city);assert.doesNotMatch(byName[city],/5515997909049/,city)}
 });
 test("Home preserva links a serviços e identifica as regiões",()=>{
  assert.ok(html.includes('id="winf-active-cards"'));

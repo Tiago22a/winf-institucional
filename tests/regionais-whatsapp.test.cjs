@@ -12,14 +12,16 @@ const cities = [
   ["Cuiabá", "pelicula-de-controle-solar-cuiaba-mt/index.html", "cuiaba"]
 ];
 
-test("Sorocaba, Pilar e Cuiabá usam a mesma central em site, formulário e SEO", () => {
+test("Sorocaba usa central própria; Pilar e Cuiabá usam central 013 em site, formulário e SEO", () => {
   for (const [city, file, slug] of cities) {
     const html = read(file);
-    assert.match(html, /data-whatsapp="5513981113001"/, city);
-    assert.match(html, /"telephone":"\+55-13-98111-3001"/, city);
-    assert.match(html, /wa\.me\/5513981113001\?text=/, city);
-    assert.ok(html.includes("origem=" + slug + "&amp;partner=5513981113001"), city);
-    assert.ok(!html.includes("5515997909049"), city);
+    const number=city==='Sorocaba'?'5515997909049':central;
+    const tel=city==='Sorocaba'?'+55-15-99790-9049':'+55-13-98111-3001';
+    assert.ok(html.includes('data-whatsapp="'+number+'"'), city);
+    assert.ok(html.includes('"telephone":"'+tel+'"'), city);
+    assert.ok(html.includes("wa.me/"+number+"?text="), city);
+    assert.ok(html.includes("origem=" + slug + "&amp;partner="+number), city);
+    if(city!=="Sorocaba")assert.ok(!html.includes("5515997909049"),city);
     assert.ok(html.includes('data-city="' + city + '"'), city);
   }
 });
