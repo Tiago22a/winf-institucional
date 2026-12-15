@@ -13,7 +13,7 @@ const cities = [
   ['santos','pelicula-de-controle-solar-santos-sp'],
   ['sorocaba','insulfilm-residencial-sorocaba-sp'],
   ['pilar-do-sul','pelicula-de-controle-solar-pilar-do-sul-sp'],
-  ['cuiaba','pelicula-de-controle-solar-cuiaba-mt'],
+  ['cuiaba','insulfilm-residencial-cuiaba-mt'],
 ];
 const modes = [
   { name:'desktop', viewport:{width:1440,height:900}, isMobile:false },

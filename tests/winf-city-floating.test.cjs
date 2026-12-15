@@ -7,7 +7,7 @@ const cities=[
  ["Santos","pelicula-de-controle-solar-santos-sp/index.html","5513981113001"],
  ["Sorocaba","insulfilm-residencial-sorocaba-sp/index.html","5513981113001"],
  ["Pilar do Sul","pelicula-de-controle-solar-pilar-do-sul-sp/index.html","5513981113001"],
- ["Cuiabá","pelicula-de-controle-solar-cuiaba-mt/index.html","5513981113001"]
+ ["Cuiabá","insulfilm-residencial-cuiaba-mt/index.html","5513981113001"]
 ];
 test("Páginas comerciais disponíveis usam somente o par local Ghost/WhatsApp",()=>{
  for(const [city,file,phone] of cities){

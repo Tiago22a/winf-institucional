@@ -33,6 +33,7 @@ on:
       - 'scripts/apply-winf-territory-template.mjs'
       - 'scripts/check-winf-territory-seo.mjs'
       - 'scripts/winf-city-seo.mjs'
+      - 'scripts/winf-city-editorial.mjs'
       - 'scripts/build-winf-social-images.mjs'
       - 'scripts/check-winf-seo.mjs'
   workflow_dispatch:

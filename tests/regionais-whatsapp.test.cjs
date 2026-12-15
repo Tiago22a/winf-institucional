@@ -9,7 +9,7 @@ const central = "5513981113001";
 const cities = [
   ["Sorocaba", "insulfilm-residencial-sorocaba-sp/index.html", "sorocaba"],
   ["Pilar do Sul", "pelicula-de-controle-solar-pilar-do-sul-sp/index.html", "pilar-do-sul"],
-  ["Cuiabá", "pelicula-de-controle-solar-cuiaba-mt/index.html", "cuiaba"]
+  ["Cuiabá", "insulfilm-residencial-cuiaba-mt/index.html", "cuiaba"]
 ];
 
 test("Sorocaba usa central própria; Pilar e Cuiabá usam central 013 em site, formulário e SEO", () => {

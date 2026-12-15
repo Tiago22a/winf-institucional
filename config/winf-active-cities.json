@@ -18,7 +18,7 @@
       "city": "Praia Grande",
       "uf": "SP",
       "origin": "praia-grande",
-      "slug": "pelicula-de-controle-solar-praia-grande-sp",
+      "slug": "insulfilm-para-sacadas-praia-grande-sp",
       "phone": "5513981113001",
       "instagram": "winfselect.praiagrande",
       "note": "Atendimento WINF mediante agendamento. Consulte os canais oficiais e informe a cidade de interesse."
@@ -54,21 +54,11 @@
       "note": "Atendimento online pela Central WINF no WhatsApp (13) 98111-3001. Instalação e agenda sob consulta."
     },
     {
-      "id": "campina-grande-pb",
-      "city": "Campina Grande",
-      "uf": "PB",
-      "origin": "campina-grande",
-      "slug": "pelicula-de-controle-solar-campina-grande-pb",
-      "phone": "5513981113001",
-      "instagram": null,
-      "note": "Território em pré-ativação. Página digital publicada; presença técnica local e serviços dependem de confirmação."
-    },
-    {
       "id": "cuiaba-mt",
       "city": "Cuiabá",
       "uf": "MT",
       "origin": "cuiaba",
-      "slug": "pelicula-de-controle-solar-cuiaba-mt",
+      "slug": "insulfilm-residencial-cuiaba-mt",
       "phone": "5513981113001",
       "instagram": "winfselect.cuiaba",
       "note": "Atendimento online pela Central WINF no WhatsApp (13) 98111-3001. Instalação e agenda sob consulta."

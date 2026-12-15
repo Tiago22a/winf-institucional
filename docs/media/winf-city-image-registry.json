@@ -74,13 +74,13 @@
       "city": "Praia Grande",
       "uf": "SP",
       "origin": "praia-grande",
-      "route": "/pelicula-de-controle-solar-praia-grande-sp/",
+      "route": "/insulfilm-para-sacadas-praia-grande-sp/",
       "localStatus": "atendimento a confirmar",
       "folder": "assets/cidades/praia-grande-sp/",
       "images": [
         {
           "type": "capa-social-da-cidade",
-          "page": "https://winf.com.br/pelicula-de-controle-solar-praia-grande-sp/",
+          "page": "https://winf.com.br/insulfilm-para-sacadas-praia-grande-sp/",
           "image": "images/og/winf-select-praia-grande-1200x630-r2.jpg",
           "photoSource": "images/invisible-poster-2.webp",
           "photoType": "imagem ilustrativa de arquitetura",
@@ -170,42 +170,17 @@
       ]
     },
     {
-      "id": "campina-grande-pb",
-      "city": "Campina Grande",
-      "uf": "PB",
-      "origin": "campina-grande",
-      "route": "/pelicula-de-controle-solar-campina-grande-pb/",
-      "localStatus": "pré-ativação",
-      "folder": "assets/cidades/campina-grande-pb/",
-      "images": [
-        {
-          "type": "capa-social-da-cidade",
-          "page": "https://winf.com.br/pelicula-de-controle-solar-campina-grande-pb/",
-          "image": "images/og/winf-select-campina-grande-1200x630-r2.jpg",
-          "photoSource": "images/blackpro-poster-1.webp",
-          "photoType": "imagem ilustrativa de arquitetura",
-          "cityTag": "WINF_SELECT_CITY=campina-grande-pb",
-          "alt": "WINF Select Campina Grande/PB — NOVAS POSSIBILIDADES. PARA SEUS VIDROS.",
-          "usage": [
-            "site",
-            "whatsapp-link-preview",
-            "redes-compartilhamento"
-          ]
-        }
-      ]
-    },
-    {
       "id": "cuiaba-mt",
       "city": "Cuiabá",
       "uf": "MT",
       "origin": "cuiaba",
-      "route": "/pelicula-de-controle-solar-cuiaba-mt/",
+      "route": "/insulfilm-residencial-cuiaba-mt/",
       "localStatus": "atendimento a confirmar",
       "folder": "assets/cidades/cuiaba-mt/",
       "images": [
         {
           "type": "capa-social-da-cidade",
-          "page": "https://winf.com.br/pelicula-de-controle-solar-cuiaba-mt/",
+          "page": "https://winf.com.br/insulfilm-residencial-cuiaba-mt/",
           "image": "images/og/winf-select-cuiaba-1200x630-r2.jpg",
           "photoSource": "images/dualreflect-poster-1.webp",
           "photoType": "imagem ilustrativa de arquitetura",

@@ -5,6 +5,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {applyRegionalEditorial} from './winf-city-editorial.mjs';
 import {applyCitySeo} from './winf-city-seo.mjs';
 import {applyTerritorySection} from './winf-city-territory.mjs';
 import {applyApplicationSection} from './winf-city-applications.mjs';
@@ -85,7 +86,7 @@ const generateCity=function generateCity(template, city) {
     html=html.replace(/"sameAs":\["https:\/\/www\.instagram\.com\/winf\.ofc\/","https:\/\/www\.instagram\.com\/[^"]+\/"\]/,
       '"sameAs":["https://www.instagram.com/winf.ofc/"]');
   }
-  return applyCitySeo(applyTerritorySection(applyCityIntentClusters(applyCitySearchLanguage(applyApplicationSection(html,city),city),city),city),city);
+  return applyRegionalEditorial(applyCitySeo(applyTerritorySection(applyCityIntentClusters(applyCitySearchLanguage(applyApplicationSection(html,city),city),city),city),city),city);
 };
 let stale=0;
 for(const city of cfg.cities){

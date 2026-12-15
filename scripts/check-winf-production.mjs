@@ -8,7 +8,7 @@ const paths = [
   ["/", "home"],
   ["/insulfilm-residencial-sorocaba-sp/", "sorocaba"],
   ["/pelicula-de-controle-solar-pilar-do-sul-sp/", "pilar"],
-  ["/pelicula-de-controle-solar-cuiaba-mt/", "cuiaba"]
+  ["/insulfilm-residencial-cuiaba-mt/", "cuiaba"]
 ];
 const results=[];
 for (const origin of domains) for (const [path,name] of paths) {

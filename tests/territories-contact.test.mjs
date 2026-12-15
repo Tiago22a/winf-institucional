@@ -18,7 +18,7 @@ test("cadastro mantém 100 territórios e três cidades de atendimento unificado
   const targets = [
     ["sorocaba-sp", "/insulfilm-residencial-sorocaba-sp/"],
     ["pilar-do-sul-sp", "/pelicula-de-controle-solar-pilar-do-sul-sp/"],
-    ["cuiaba-mt", "/pelicula-de-controle-solar-cuiaba-mt/"]
+    ["cuiaba-mt", "/insulfilm-residencial-cuiaba-mt/"]
   ];
   for (const [id, url] of targets) {
     const entry = record(id);
@@ -60,7 +60,7 @@ test("páginas comerciais preservam links, formulário e schema de cidades", () 
   const targets = [
     ["insulfilm-residencial-sorocaba-sp", "Sorocaba", "SP"],
     ["pelicula-de-controle-solar-pilar-do-sul-sp", "Pilar do Sul", "SP"],
-    ["pelicula-de-controle-solar-cuiaba-mt", "Cuiabá", "MT"]
+    ["insulfilm-residencial-cuiaba-mt", "Cuiabá", "MT"]
   ];
   for (const [slug, city, uf] of targets) {
     const html = read(slug + "/index.html");

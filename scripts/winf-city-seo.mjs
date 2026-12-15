@@ -7,16 +7,16 @@ export const CITY_SEO={
     "socialDesc": "Soluções arquitetônicas para sacadas, apartamentos e fachadas em Santos. Conheça a WINF Select™ e solicite orientação."
   },
   "praia-grande": {
-    "title": "Película de Controle Solar em Praia Grande SP | WINF Select™",
-    "description": "Película de controle solar e insulfilm residencial em Praia Grande para sacadas, janelas e apartamentos. Compare WINF Select™ e consulte agenda.",
-    "socialTitle": "WINF Select™ Praia Grande | Proteção para vidros",
-    "socialDesc": "Conforto térmico, luminosidade e privacidade para imóveis em Praia Grande. Catálogo WINF Select™ e atendimento regional."
+    "title": "Insulfilm para sacadas em Praia Grande | WINF Select™",
+    "description": "Películas para sacadas e apartamentos em Praia Grande: controle do calor, luminosidade e vista para o mar. Consulte a WINF Select™ e peça orçamento.",
+    "socialTitle": "Insulfilm para sacadas em Praia Grande | WINF Select™",
+    "socialDesc": "Películas para sacadas e apartamentos em Praia Grande: controle do calor, luminosidade e vista para o mar. Consulte a WINF Select™ e peça orçamento."
   },
   "guaruja": {
-    "title": "Películas para Sacadas e Vidros no Guarujá SP | WINF Select™",
-    "description": "Películas para vidros e insulfilm residencial no Guarujá: sacadas, casas e fachadas. Conheça a WINF Select™ e consulte a central da Baixada.",
-    "socialTitle": "WINF Select™ Guarujá | Arquitetura e conforto",
-    "socialDesc": "Películas para vidros de sacadas, residências e fachadas no Guarujá. Explore soluções e solicite avaliação técnica."
+    "title": "Películas para casas e vidros no Guarujá | WINF Select™",
+    "description": "Proteção solar e privacidade para casas de praia, sacadas e fachadas no Guarujá. Conheça películas arquitetônicas WINF Select™ e consulte a central.",
+    "socialTitle": "Películas para casas e vidros no Guarujá | WINF Select™",
+    "socialDesc": "Proteção solar e privacidade para casas de praia, sacadas e fachadas no Guarujá. Conheça películas arquitetônicas WINF Select™ e consulte a central."
   },
   "sorocaba": {
     "title": "Películas Residenciais e Controle Solar em Sorocaba SP | WINF Select™",
@@ -25,16 +25,16 @@ export const CITY_SEO={
     "socialDesc": "Conforto térmico, privacidade e controle solar em Sorocaba. Conheça as películas WINF Select™ e fale com a central regional."
   },
   "pilar-do-sul": {
-    "title": "Películas para Vidros em Pilar do Sul SP | WINF Select™",
-    "description": "Películas de controle solar e insulfilm residencial em Pilar do Sul para casas, chácaras e janelas. Conheça WINF Select™ e consulte a central.",
-    "socialTitle": "WINF Select™ Pilar do Sul | Conforto para vidros",
-    "socialDesc": "Películas arquitetônicas para residências e projetos em Pilar do Sul. Conheça opções para luz, calor e privacidade."
+    "title": "Película de controle solar em Pilar do Sul | Casas e chácaras",
+    "description": "Películas para janelas, portas de vidro, casas e chácaras em Pilar do Sul. Controle solar, privacidade e luz natural com a WINF Select™. Consulte agenda.",
+    "socialTitle": "Película de controle solar em Pilar do Sul | Casas e chácaras",
+    "socialDesc": "Películas para janelas, portas de vidro, casas e chácaras em Pilar do Sul. Controle solar, privacidade e luz natural com a WINF Select™. Consulte agenda."
   },
   "cuiaba": {
-    "title": "Película de Controle Solar em Cuiabá MT | WINF Select™",
-    "description": "Películas para vidros e insulfilm residencial em Cuiabá MT. Conheça soluções para sacadas, janelas e fachadas e consulte a cobertura local.",
-    "socialTitle": "WINF Select™ Cuiabá | Películas arquitetônicas",
-    "socialDesc": "Controle solar, luminosidade e privacidade para vidros em Cuiabá. Conheça a WINF Select™ e consulte disponibilidade."
+    "title": "Insulfilm residencial em Cuiabá | Controle térmico WINF Select™",
+    "description": "Películas térmicas para janelas, casas, apartamentos e fachadas em Cuiabá. Compare transparência e rejeição solar WINF Select™. Consulte disponibilidade.",
+    "socialTitle": "Insulfilm residencial em Cuiabá | Controle térmico WINF Select™",
+    "socialDesc": "Películas térmicas para janelas, casas, apartamentos e fachadas em Cuiabá. Compare transparência e rejeição solar WINF Select™. Consulte disponibilidade."
   },
   "campina-grande": {
     "title": "Película de Controle Solar em Campina Grande PB | WINF Select™",

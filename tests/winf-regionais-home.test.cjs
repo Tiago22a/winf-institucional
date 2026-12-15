@@ -14,11 +14,11 @@ test("Rede territorial destaca três regiões ativas e mantém o restante em bre
  assert.deepEqual(Object.keys(byName).sort(),["santos","praia-grande","guaruja","sorocaba","pilar-do-sul","cuiaba"].sort());
  const urls=[
  "/pelicula-de-controle-solar-santos-sp/",
- "/pelicula-de-controle-solar-praia-grande-sp/",
+ "/insulfilm-para-sacadas-praia-grande-sp/",
  "/pelicula-de-controle-solar-guaruja-sp/",
  "/insulfilm-residencial-sorocaba-sp/",
  "/pelicula-de-controle-solar-pilar-do-sul-sp/",
- "/pelicula-de-controle-solar-cuiaba-mt/"
+ "/insulfilm-residencial-cuiaba-mt/"
  ];
  for(const url of urls){
   assert.ok(html.includes('href="'+url+'"'),url);
