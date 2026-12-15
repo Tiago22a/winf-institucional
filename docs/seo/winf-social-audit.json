@@ -311,6 +311,20 @@
       "alt": "O SOL NÃO MANDA. NO SEU CONFORTO."
     },
     {
+      "route": "/insulfilm-para-sacadas-praia-grande-sp/",
+      "title": "Insulfilm para sacadas em Praia Grande | WINF Select™",
+      "ogImage": "/images/og/winf-select-praia-grande-1200x630-r2.jpg",
+      "topic": "WINF SELECT™",
+      "alt": "SUA VISTA MERECE MAIS CONFORTO."
+    },
+    {
+      "route": "/insulfilm-residencial-cuiaba-mt/",
+      "title": "Insulfilm residencial em Cuiabá | Controle térmico WINF Select™",
+      "ogImage": "/images/og/winf-select-cuiaba-1200x630-r2.jpg",
+      "topic": "WINF SELECT™",
+      "alt": "CONTROLE O SOL. PRESERVE SUA VISTA."
+    },
+    {
       "route": "/insulfilm-residencial-sorocaba-sp/",
       "title": "Películas Residenciais e Controle Solar em Sorocaba SP | WINF Select™",
       "ogImage": "/images/og/winf-select-sorocaba-1200x630-r2.jpg",
@@ -409,13 +423,6 @@
       "alt": "PRESENÇA LOCAL. IDENTIDADE GLOBAL."
     },
     {
-      "route": "/insulfilm-residencial-cuiaba-mt/",
-      "title": "Insulfilm residencial em Cuiabá | Controle térmico WINF Select™",
-      "ogImage": "/images/og/winf-select-cuiaba-1200x630-r2.jpg",
-      "topic": "WINF SELECT™",
-      "alt": "CONTROLE O SOL. PRESERVE SUA VISTA."
-    },
-    {
       "route": "/pelicula-de-controle-solar-guaruja-sp/",
       "title": "Películas para casas e vidros no Guarujá | WINF Select™",
       "ogImage": "/images/og/winf-select-guaruja-1200x630-r2.jpg",
@@ -428,13 +435,6 @@
       "ogImage": "/images/og/winf-select-pilar-do-sul-1200x630-r2.jpg",
       "topic": "WINF SELECT™",
       "alt": "A LUZ ENTRA. O CONFORTO FICA."
-    },
-    {
-      "route": "/insulfilm-para-sacadas-praia-grande-sp/",
-      "title": "Insulfilm para sacadas em Praia Grande | WINF Select™",
-      "ogImage": "/images/og/winf-select-praia-grande-1200x630-r2.jpg",
-      "topic": "WINF SELECT™",
-      "alt": "SUA VISTA MERECE MAIS CONFORTO."
     },
     {
       "route": "/pelicula-de-controle-solar-santos-sp/",
@@ -510,14 +510,6 @@
       "reason": "noindex"
     },
     {
-      "route": "cidades/santos-sp",
-      "reason": "redirecionamento"
-    },
-    {
-      "route": "cidades/sorocaba-sp",
-      "reason": "redirecionamento"
-    },
-    {
       "route": "cliente",
       "reason": "noindex"
     },
@@ -547,6 +539,14 @@
     },
     {
       "route": "partners/universo-dark/painel",
+      "reason": "redirecionamento"
+    },
+    {
+      "route": "pelicula-de-controle-solar-cuiaba-mt",
+      "reason": "redirecionamento"
+    },
+    {
+      "route": "pelicula-de-controle-solar-praia-grande-sp",
       "reason": "redirecionamento"
     },
     {
@@ -587,46 +587,6 @@
     },
     {
       "route": "winf-home",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/barueri-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/campinas-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/cotia-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/indaiatuba-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/itapevi-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/jundiai-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/osasco-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/santana-de-parnaiba-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/vargem-grande-paulista-sp",
-      "reason": "noindex"
-    },
-    {
-      "route": "winf-select/cidades/vinhedo-sp",
       "reason": "noindex"
     }
   ]
