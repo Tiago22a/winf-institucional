@@ -318,6 +318,13 @@
       "alt": "CONTROLE O SOL. PRESERVE SUA VISTA."
     },
     {
+      "route": "/insulfilm-residencial-guaruja-sp/",
+      "title": "Insulfilm residencial no Guarujá | WINF Select™",
+      "ogImage": "/images/og/winf-select-guaruja-1200x630-r2.jpg",
+      "topic": "WINF SELECT™",
+      "alt": "MAIS PRIVACIDADE. MENOS INCÔMODO."
+    },
+    {
       "route": "/insulfilm-residencial-sorocaba-sp/",
       "title": "Películas Residenciais e Controle Solar em Sorocaba SP | WINF Select™",
       "ogImage": "/images/og/winf-select-sorocaba-1200x630-r2.jpg",
@@ -407,13 +414,6 @@
       "ogImage": "/images/og/winf-share-partners-varejistas-1200x630-r2.jpg",
       "topic": "WINF PARTNERS™",
       "alt": "PRESENÇA LOCAL. IDENTIDADE GLOBAL."
-    },
-    {
-      "route": "/insulfilm-residencial-guaruja-sp/",
-      "title": "Insulfilm residencial no Guarujá | WINF Select™",
-      "ogImage": "/images/og/winf-select-guaruja-1200x630-r2.jpg",
-      "topic": "WINF SELECT™",
-      "alt": "MAIS PRIVACIDADE. MENOS INCÔMODO."
     },
     {
       "route": "/pelicula-de-controle-solar-pilar-do-sul-sp/",
@@ -519,6 +519,10 @@
       "reason": "redirecionamento"
     },
     {
+      "route": "pelicula-de-controle-solar-guaruja-sp",
+      "reason": "redirecionamento"
+    },
+    {
       "route": "pelicula-de-controle-solar-praia-grande-sp",
       "reason": "redirecionamento"
     },
@@ -573,10 +577,6 @@
     {
       "route": "winf-home",
       "reason": "noindex"
-    },
-    {
-      "route": "pelicula-de-controle-solar-guaruja-sp",
-      "reason": "redirecionamento"
     }
   ]
 }
