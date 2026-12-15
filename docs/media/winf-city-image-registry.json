@@ -99,13 +99,13 @@
       "city": "Guarujá",
       "uf": "SP",
       "origin": "guaruja",
-      "route": "/pelicula-de-controle-solar-guaruja-sp/",
+      "route": "/insulfilm-residencial-guaruja-sp/",
       "localStatus": "atendimento a confirmar",
       "folder": "assets/cidades/guaruja-sp/",
       "images": [
         {
           "type": "capa-social-da-cidade",
-          "page": "https://winf.com.br/pelicula-de-controle-solar-guaruja-sp/",
+          "page": "https://winf.com.br/insulfilm-residencial-guaruja-sp/",
           "image": "images/og/winf-select-guaruja-1200x630-r2.jpg",
           "photoSource": "images/dualreflect-poster-3.webp",
           "photoType": "imagem ilustrativa de arquitetura",

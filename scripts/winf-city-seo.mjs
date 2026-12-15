@@ -1,4 +1,5 @@
 // SEO WINF Select™: padrão central por cidade, sem inventar endereços físicos.
+import {EDITORIAL} from './winf-city-editorial.mjs';
 export const CITY_SEO={
   "santos": {
     "title": "Películas para Sacadas e Vidros em Santos SP | WINF Select™",
@@ -13,10 +14,10 @@ export const CITY_SEO={
     "socialDesc": "Películas para sacadas e apartamentos em Praia Grande: controle do calor, luminosidade e vista para o mar. Consulte a WINF Select™ e peça orçamento."
   },
   "guaruja": {
-    "title": "Películas para casas e vidros no Guarujá | WINF Select™",
-    "description": "Proteção solar e privacidade para casas de praia, sacadas e fachadas no Guarujá. Conheça películas arquitetônicas WINF Select™ e consulte a central.",
-    "socialTitle": "Películas para casas e vidros no Guarujá | WINF Select™",
-    "socialDesc": "Proteção solar e privacidade para casas de praia, sacadas e fachadas no Guarujá. Conheça películas arquitetônicas WINF Select™ e consulte a central."
+    "title": "Insulfilm residencial no Guarujá | WINF Select™",
+    "description": "Insulfilm residencial e película de controle solar no Guarujá para sacadas, apartamentos e casas de praia. Consulte a WINF Select™ e peça orçamento.",
+    "socialTitle": "Insulfilm residencial no Guarujá | WINF Select™",
+    "socialDesc": "Insulfilm residencial e película de controle solar no Guarujá para sacadas, apartamentos e casas de praia. Consulte a WINF Select™ e peça orçamento."
   },
   "sorocaba": {
     "title": "Películas Residenciais e Controle Solar em Sorocaba SP | WINF Select™",
@@ -99,6 +100,26 @@ export function applyCitySeo(html,city){
       {'@type':'ListItem',position:3,name:city.city,item:uri}
     ]}
   ]};
+  if(city.origin==='guaruja'){
+    const graph=citySchema['@graph'];
+    const page=graph.find(n=>n['@type']==='WebPage');
+    const service=graph.find(n=>n['@type']==='Service');
+    page.mainEntity={'@id':uri+'#servico'};
+    page.breadcrumb={'@id':uri+'#breadcrumb'};
+    page.about={'@id':uri+'#servico'};
+    page.dateModified='2026-12-15';
+    service.name='Insulfilm residencial e película de controle solar no Guarujá';
+    service.serviceType='Especificação e instalação de películas arquitetônicas para sacadas, janelas, portas de vidro e fachadas, sob consulta';
+    service.areaServed.containedInPlace.name='São Paulo';
+    service.areaServed.containedInPlace.containedInPlace={'@type':'Country',name:'Brasil'};
+    service.hasOfferCatalog={'@type':'OfferCatalog',name:'Soluções WINF Select para vidros',itemListElement:[
+      'Película de controle solar para sacadas e varandas',
+      'Película residencial para janelas e portas de vidro',
+      'Película para privacidade e fachadas'
+    ].map(name=>({'@type':'Offer',itemOffered:{'@type':'Service',name}}))};
+    graph.push({'@type':'WebSite','@id':'https://winf.com.br/#website',url:'https://winf.com.br/',name:'WINF™',inLanguage:'pt-BR',publisher:{'@id':'https://winf.com.br/#organization'}});
+    graph.push({'@type':'FAQPage','@id':uri+'#faq',isPartOf:{'@id':uri+'#webpage'},inLanguage:'pt-BR',mainEntity:EDITORIAL.guaruja.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});
+  }
   const script='<script type="application/ld+json">'+JSON.stringify(citySchema)+'</script>';
   if(!/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html))throw new Error('JSON-LD ausente '+city.city);
   html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,script);

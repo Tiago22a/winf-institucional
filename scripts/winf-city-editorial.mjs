@@ -1,5 +1,5 @@
 /* Conteúdo editorial regional, preservado durante a sincronização. */
-const EDITORIAL={
+export const EDITORIAL={
   "praia-grande": {
     "slug": "insulfilm-para-sacadas-praia-grande-sp",
     "title": "Insulfilm para sacadas em Praia Grande | WINF Select™",
@@ -79,80 +79,80 @@ const EDITORIAL={
     ]
   },
   "guaruja": {
-    "slug": "pelicula-de-controle-solar-guaruja-sp",
-    "title": "Películas para casas e vidros no Guarujá | WINF Select™",
-    "description": "Proteção solar e privacidade para casas de praia, sacadas e fachadas no Guarujá. Conheça películas arquitetônicas WINF Select™ e consulte a central.",
-    "h1": "Películas para casas e vidros no Guarujá",
-    "hero": "Preserve a arquitetura da sua casa de praia sem abrir mão da paisagem. Soluções para portas de vidro, fachadas, áreas de lazer e apartamentos.",
-    "manifest": "Privacidade que respeita a arquitetura.",
+    "slug": "insulfilm-residencial-guaruja-sp",
+    "title": "Insulfilm residencial no Guarujá | WINF Select™",
+    "description": "Insulfilm residencial e película de controle solar no Guarujá para sacadas, apartamentos e casas de praia. Consulte a WINF Select™ e peça orçamento.",
+    "h1": "Insulfilm residencial e película solar no Guarujá",
+    "hero": "Controle o calor e o ofuscamento em sacadas envidraçadas, apartamentos e casas de praia, com a película adequada ao vidro e à arquitetura. Solicite uma avaliação pela central WINF Select™.",
+    "manifest": "Mais conforto térmico. A vista continua.",
     "intro": [
-      "Em residências de Pernambuco e Jardim Acapulco, portas amplas e fachadas envidraçadas integram sala, jardim e piscina. Quando o sol e a exposição visual incomodam, a película deve ser especificada para a superfície e o efeito desejado.",
-      "Nos apartamentos de Pitangueiras, Astúrias e Enseada, o desafio pode ser conciliar vista, conforto e padrão externo do edifício. A central da Baixada avalia cada solicitação."
+      "Em apartamentos de Pitangueiras, Enseada, Astúrias e Tombo, a sacada envidraçada pode concentrar calor e reflexos conforme a orientação solar. Avaliamos a película para preservar a vista, a luminosidade e o padrão da fachada.",
+      "Em residências de Pernambuco, Jardim Acapulco e Guaiúba, portas de correr, fachadas e áreas de lazer pedem soluções que conciliem conforto térmico e privacidade. A central integrada da Baixada Santista confirma a viabilidade e a agenda."
     ],
-    "install": "Planeje a aplicação antes de alterar a fachada",
+    "install": "Instalação de película sem trocar os vidros",
     "prep": [
-      "Em casas de veraneio, identifique portas de correr, painéis fixos e superfícies próximas à piscina. Envie imagens de cada ambiente em horários diferentes.",
-      "Coberturas e grandes fachadas exigem avaliação específica do tipo de vidro e exposição solar. Não escolha uma película apenas pela cor."
+      "Envie fotos e medidas da sacada, janelas ou portas de vidro, informe o bairro, o horário de sol direto e, se possível, o tipo de vidro. Em apartamentos, consulte as regras do condomínio.",
+      "Para coberturas, fachadas amplas e vidros laminados ou temperados, é necessário avaliar a compatibilidade da película, a face de aplicação e o risco de tensão térmica antes de contratar."
     ],
-    "feature": "A paisagem entra. A exposição visual diminui.",
+    "feature": "Película transparente para o calor, sem perder a vista.",
     "focus": [
-      "Em casas com portas de vidro voltadas ao jardim, a necessidade de privacidade varia com a posição dos vizinhos e a iluminação interna.",
-      "O efeito refletivo depende da diferença de iluminação. Para privacidade noturna, combine película apropriada com cortinas ou outra proteção visual."
+      "Para quem deseja reduzir o calor junto à varanda e preservar a claridade, a linha nano cerâmica Invisible™ é uma opção a avaliar. Compare TSER (rejeição total de energia solar) e VLT (transmissão de luz visível) na ficha do modelo.",
+      "Quando a prioridade é privacidade diurna, avalie Dual Reflect™ ou BlackPro™. O efeito de uma película espelhada depende da iluminação dos dois lados; à noite, pode ser necessário complementar com cortinas."
     ],
-    "services": "Proteção para casas de praia e condomínios",
+    "services": "Insulfilm para sacadas, janelas e fachadas",
     "cards": [
       [
-        "Portas de vidro e áreas de lazer",
-        "Planeje a luminosidade das salas integradas a jardins e piscinas."
+        "Película para sacadas e varandas",
+        "Controle solar em apartamentos sem abrir mão da paisagem, respeitando o padrão condominial."
       ],
       [
-        "Fachadas residenciais de alto padrão",
-        "Compare aparência externa e desempenho técnico antes de especificar."
+        "Película residencial para janelas e portas",
+        "Compare opções claras, fumê e refletivas para ambientes de convivência e fachadas envidraçadas."
       ],
       [
-        "Privacidade de quartos e banheiros",
-        "Considere películas decorativas ou fumê conforme necessidade de visão e claridade."
+        "Privacidade para quartos e banheiros",
+        "Avalie películas decorativas ou fumê segundo a luminosidade e a proteção visual necessárias."
       ]
     ],
-    "app": "Do jardim à fachada: cada vidro tem uma função",
+    "app": "Soluções arquitetônicas para cada região do Guarujá",
     "apps": [
       [
-        "Casas em Pernambuco e Acapulco",
-        "Avalie grandes superfícies de vidro e a exposição da área social."
+        "Casas de praia em Pernambuco e Jardim Acapulco",
+        "Controle solar em grandes superfícies, portas de correr e áreas sociais integradas."
       ],
       [
-        "Apartamentos em Pitangueiras",
-        "Respeite o padrão visual da fachada e preserve a vista."
+        "Sacadas em Pitangueiras, Astúrias e Tombo",
+        "Conforto térmico, controle de brilho e preservação do padrão visual da fachada."
       ],
       [
-        "Áreas gourmet e portas de correr",
-        "Considere circulação, luminosidade e visibilidade entre ambientes."
+        "Apartamentos e coberturas na Enseada",
+        "Analise vidros, orientação solar e transparência desejada em cada ambiente."
       ],
       [
-        "Comércio na Enseada",
-        "Controle o ofuscamento sem comprometer a apresentação da vitrine."
+        "Vitrines e fachadas comerciais",
+        "Reduza o ofuscamento e avalie a proteção UV e luminosidade sem comprometer a apresentação da vitrine."
       ]
     ],
     "faq": [
       [
-        "Qual película combina com uma casa de praia envidraçada?",
-        "A escolha depende da exposição, composição do vidro e estética. Invisible é uma opção a avaliar quando a transparência é prioridade."
+        "Qual é o melhor insulfilm residencial para sacadas no Guarujá?",
+        "Depende da composição do vidro, incidência solar e padrão do condomínio. Compare TSER e VLT das opções compatíveis para equilibrar conforto e vista."
       ],
       [
-        "Como obter privacidade sem perder a integração com o jardim?",
-        "Compare películas fumê e refletivas e avalie o efeito durante o dia e à noite."
+        "Existe película de controle solar transparente para janela?",
+        "Sim. Películas de alta transparência, como opções da linha Invisible™, podem reduzir a energia solar que entra pelo vidro. O desempenho depende do modelo e do conjunto envidraçado."
       ],
       [
-        "É possível aplicar em portas próximas à piscina?",
-        "A compatibilidade, o acesso, a exposição e as condições de limpeza precisam ser avaliados."
+        "Película espelhada oferece privacidade à noite?",
+        "Não necessariamente. O efeito depende da diferença de iluminação entre os lados. Quando o interior está mais iluminado, pode ser necessário utilizar cortinas ou outra solução."
       ],
       [
-        "Película pode ser aplicada em cobertura de vidro?",
-        "Somente após avaliação específica do vidro, inclinação, face de aplicação e risco térmico."
+        "Quanto custa instalar insulfilm residencial no Guarujá?",
+        "O orçamento depende da área, tipo de vidro, película escolhida, acesso e eventual remoção de película anterior. Envie fotos, medidas aproximadas e bairro à central para cotação."
       ],
       [
-        "Como solicitar orçamento no Guarujá?",
-        "Envie bairro, fotos, medidas e prioridade de conforto ou privacidade à central da Baixada."
+        "Como agendar instalação de película no Guarujá?",
+        "Informe bairro, CEP, fotos e prioridade do projeto pelo WhatsApp da central WINF Select™. A equipe verifica compatibilidade, valores, cobertura e agenda antes da contratação."
       ]
     ]
   },

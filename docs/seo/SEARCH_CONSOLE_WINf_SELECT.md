@@ -18,7 +18,7 @@ Responsável pelo acesso/autorizações: Tiago. A WINF pode ter páginas e sitem
 ### Cidades
 - https://winf.com.br/pelicula-de-controle-solar-santos-sp/
 - https://winf.com.br/pelicula-de-controle-solar-praia-grande-sp/
-- https://winf.com.br/pelicula-de-controle-solar-guaruja-sp/
+- https://winf.com.br/insulfilm-residencial-guaruja-sp/
 - https://winf.com.br/insulfilm-residencial-sorocaba-sp/
 - https://winf.com.br/pelicula-de-controle-solar-pilar-do-sul-sp/
 - https://winf.com.br/pelicula-de-controle-solar-campina-grande-pb/

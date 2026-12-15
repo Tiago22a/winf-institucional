@@ -493,7 +493,7 @@ globalThis.WINF_CIDADES = [
     "siteAtivo": true,
     "tipoAtendimento": "residencial",
     "numero": "5513981113001",
-    "url": "/pelicula-de-controle-solar-guaruja-sp/",
+    "url": "/insulfilm-residencial-guaruja-sp/",
     "instagram": null,
     "observacoes": "Atendimento WINF disponível mediante confirmação de agenda pelo WhatsApp.",
     "disponivelParaAtivacao": false,

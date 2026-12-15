@@ -409,8 +409,8 @@
       "alt": "PRESENÇA LOCAL. IDENTIDADE GLOBAL."
     },
     {
-      "route": "/pelicula-de-controle-solar-guaruja-sp/",
-      "title": "Películas para casas e vidros no Guarujá | WINF Select™",
+      "route": "/insulfilm-residencial-guaruja-sp/",
+      "title": "Insulfilm residencial no Guarujá | WINF Select™",
       "ogImage": "/images/og/winf-select-guaruja-1200x630-r2.jpg",
       "topic": "WINF SELECT™",
       "alt": "MAIS PRIVACIDADE. MENOS INCÔMODO."
@@ -573,6 +573,10 @@
     {
       "route": "winf-home",
       "reason": "noindex"
+    },
+    {
+      "route": "pelicula-de-controle-solar-guaruja-sp",
+      "reason": "redirecionamento"
     }
   ]
 }
