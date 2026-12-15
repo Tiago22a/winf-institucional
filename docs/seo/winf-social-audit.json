@@ -297,13 +297,6 @@
       "alt": "IDENTIDADE QUE VAI ALÉM DO VIDRO."
     },
     {
-      "route": "/ghost-shop/vitrine/",
-      "title": "Vitrine GHOST SHOP™ | Degustação exclusiva WINF",
-      "ogImage": "/images/og/winf-share-ghost-shop-vitrine-1200x630-r2.jpg",
-      "topic": "GHOST SHOP™",
-      "alt": "UM UNIVERSO. MUITAS ESCOLHAS."
-    },
-    {
       "route": "/",
       "title": "WINF™ — Engenharia Invisível em Vidro",
       "ogImage": "/images/og/winf-share-oficial-1200x630-r2.jpg",
@@ -337,13 +330,6 @@
       "ogImage": "/images/og/winf-share-invisible-1200x630-r2.jpg",
       "topic": "WINF SELECT™",
       "alt": "A VISTA CONTINUA. O CONFORTO MUDA."
-    },
-    {
-      "route": "/mapa-do-site/",
-      "title": "Mapa do Site WINF™ | Cidades, Produtos, Aplicações e Franquias",
-      "ogImage": "/images/og/winf-share-mapa-do-site-1200x630-r2.jpg",
-      "topic": "WINF™",
-      "alt": "UM MAPA. TODAS AS SOLUÇÕES."
     },
     {
       "route": "/maw/",
@@ -477,27 +463,6 @@
       "ogImage": "/images/og/winf-share-securityblind-1200x630-r2.jpg",
       "topic": "WINF SELECT™",
       "alt": "SEGURANÇA EXIGE ESPECIFICAÇÃO."
-    },
-    {
-      "route": "/synthwave/audio/creditos/",
-      "title": "SynthWAVE.fm · Créditos das músicas originais",
-      "ogImage": "/images/og/winf-share-synthwave-audio-creditos-1200x630-r2.jpg",
-      "topic": "WINF™",
-      "alt": "SYNTHWAVE.FM · CRÉDITOS DAS MÚSICAS"
-    },
-    {
-      "route": "/synthwave/",
-      "title": "SynthWAVE.fm™ — Rádio, playlists e podcasts | WINF.inc®",
-      "ogImage": "/images/og/winf-share-synthwave-1200x630-r2.jpg",
-      "topic": "SYNTHWAVE.fm™",
-      "alt": "O SOM MUDA. A ATMOSFERA."
-    },
-    {
-      "route": "/synthwave/notas/",
-      "title": "Notas de Frequência | SynthWAVE.fm™",
-      "ogImage": "/images/og/winf-share-synthwave-notas-1200x630-r2.jpg",
-      "topic": "WINF™",
-      "alt": "NOTAS DE FREQUÊNCIA"
     }
   ],
   "excluded": [
@@ -514,7 +479,15 @@
       "reason": "noindex"
     },
     {
+      "route": "ghost-shop/vitrine",
+      "reason": "noindex"
+    },
+    {
       "route": "hub",
+      "reason": "noindex"
+    },
+    {
+      "route": "mapa-do-site",
       "reason": "noindex"
     },
     {
@@ -548,6 +521,18 @@
     {
       "route": "pelicula-de-controle-solar-praia-grande-sp",
       "reason": "redirecionamento"
+    },
+    {
+      "route": "synthwave/audio/creditos",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave",
+      "reason": "noindex"
+    },
+    {
+      "route": "synthwave/notas",
+      "reason": "noindex"
     },
     {
       "route": "synthwave/podcasts/temporada-01/ep01-cuidar-conectar",
