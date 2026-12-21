@@ -1,2 +1,7 @@
 /pelicula-de-controle-solar-guaruja-sp /insulfilm-residencial-guaruja-sp/ 301
 /pelicula-de-controle-solar-guaruja-sp/ /insulfilm-residencial-guaruja-sp/ 301
+/pelicula-para-vidro-controle-solar-sao-paulo-sp /pelicula-para-vidro-sao-paulo/ 301
+/pelicula-para-vidro-controle-solar-sao-paulo-sp/ /pelicula-para-vidro-sao-paulo/ 301
+/insulfilm-residencial-sao-paulo-sp /pelicula-para-vidro-sao-paulo/ 301
+/insulfilm-residencial-sao-paulo-sp/ /pelicula-para-vidro-sao-paulo/ 301
+/insulfilm-residencial-sao-paulo-sp/* /pelicula-para-vidro-sao-paulo/:splat 301
