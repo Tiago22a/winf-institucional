@@ -451,6 +451,34 @@
       "alt": "PELÍCULA PARA SACADA E VARANDA EM S"
     },
     {
+      "route": "/pelicula-para-vidro-sao-paulo/",
+      "title": "Película para Vidro em São Paulo | WINF Select™",
+      "ogImage": "/images/og/winf-share-pelicula-para-vidro-sao-paulo-1200x630-r2.jpg",
+      "topic": "WINF™",
+      "alt": "PELÍCULA PARA VIDRO EM SÃO PAULO"
+    },
+    {
+      "route": "/pelicula-para-vidro-sao-paulo/pelicula-espelhada/",
+      "title": "Película Espelhada em São Paulo | Dual Reflect™ WINF",
+      "ogImage": "/images/og/winf-share-pelicula-para-vidro-sao-paulo-pelicula-espelhada-1200x630-r2.jpg",
+      "topic": "WINF™",
+      "alt": "PELÍCULA ESPELHADA EM SÃO PAULO"
+    },
+    {
+      "route": "/pelicula-para-vidro-sao-paulo/pelicula-jateada/",
+      "title": "Película Jateada em São Paulo | Privacidade e Design WINF",
+      "ogImage": "/images/og/winf-share-pelicula-para-vidro-sao-paulo-pelicula-jateada-1200x630-r2.jpg",
+      "topic": "WINF™",
+      "alt": "PELÍCULA JATEADA EM SÃO PAULO"
+    },
+    {
+      "route": "/pelicula-para-vidro-sao-paulo/pelicula-para-janelas/",
+      "title": "Película para Janela em São Paulo | Controle Solar WINF",
+      "ogImage": "/images/og/winf-share-pelicula-para-vidro-sao-paulo-pelicula-para-janelas-1200x630-r2.jpg",
+      "topic": "WINF™",
+      "alt": "PELÍCULA PARA JANELA EM SÃO PAULO"
+    },
+    {
       "route": "/redes/",
       "title": "Universo WINF™ | Redes oficiais e marcas",
       "ogImage": "/images/og/winf-share-redes-1200x630-r2.jpg",
