@@ -28,7 +28,7 @@ globalThis.WINF_CIDADES = [
     "status": "pre_ativacao",
     "tipoAtendimento": null,
     "numero": null,
-    "url": "/insulfilm-residencial-sao-paulo-sp/",
+    "url": "/pelicula-para-vidro-sao-paulo/",
     "instagram": null,
     "observacoes": "Página WINF Select publicada. Consulte a equipe WINF para avaliar as possibilidades de atendimento.",
     "disponivelParaAtivacao": false,
