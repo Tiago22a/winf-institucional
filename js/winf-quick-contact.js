@@ -25,14 +25,14 @@
   if (/^\/partners\/carro-midia(?:\/|$)/.test(path)) return;
   const forPartners = /^\/(partners|briefing)(?:\/|$)/.test(path);
   const pageName = forPartners ? 'WINF Partners™' : /^\/aerocore/.test(path) ? 'AeroCore™ e WINF' : 'WINF™';
-  const salesPhone = '5513981113001', partnerPhone = '5513997815375';
+  const salesPhone = '5513981113001', partnerPhone = '5513981113001';
   const chosenPhone = forPartners ? partnerPhone : salesPhone;
   // Nos ambientes Partners, reaproveitar o símbolo GHOST+ oficial.
   const ghostMark = forPartners ? '/briefing/ghost-official-contour.svg' : '/aerocore/assets/ghost-symbol.png';
   const ghostLabel = forPartners ? 'GHOST+' : 'GHOST';
   const whatsapp = (phone, message) => 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
   const directMessage = forPartners
-    ? 'Olá! Estou na página WINF Partners e gostaria de consultar as oportunidades de licenciamento na minha cidade.'
+    ? 'Olá! Estou na página WINF Partners e gostaria de apresentar meu trabalho como instalador na minha cidade.'
     : 'Olá! Estou no site WINF e gostaria de conhecer os produtos e serviços.';
   const commonBrandLinks = [
     ['WINF — Premium Quality Window Film','/'],
@@ -46,7 +46,7 @@
   ];
   const partnerHelp = [
     ['Como funciona o Asset Light™?','/partners/#asset-light'],
-    ['Quais são os formatos de licenciamento?','/partners/#modalidades'],
+    ['Como trabalhar como instalador?','/partners/#instaladores'],
     ['Como é a seleção territorial?','/partners/#jornada'],
     ['Conhecer todos os Instagrams da WINF','/redes/?origem=' + encodeURIComponent(location.pathname)],
     ['Ver unidades ativas no Locator','/aerocore/onde-comprar/'],
