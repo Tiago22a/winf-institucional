@@ -1,0 +1,11 @@
+.winf-project{position:relative;z-index:2;background:#0b0b0c;color:#fafafa;border-block:1px solid #333;padding:clamp(40px,6vw,96px) 6%;text-align:left;font:400 16px/1.6 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+.winf-project>div{max-width:1120px;margin:auto}
+.winf-project h2{font:300 clamp(28px,4vw,54px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:14px 0 22px;color:inherit}
+.winf-project p{color:#c4c4c6;max-width:74ch;margin:12px 0;font:inherit}
+.winf-project small{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.winf-project a{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.winf-project ul{padding:0;margin:24px 0;list-style:none}
+.winf-project li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 25px;padding:15px 0;border-top:1px solid #383838}
+.winf-project strong{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.winf-project details{margin:24px 0}
+.winf-project summary{cursor:pointer}

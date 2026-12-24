@@ -116,7 +116,7 @@
             '. Tenho interesse em ser o único licenciado WINF Asset Light™ do município. ' +
             'A seleção ainda está disponível? Gostaria de conhecer o pack, as condições de contratação e a ativação.';
           addLink(links, 'Consultar expansão ↗',
-            'https://wa.me/5513997815375?text=' + encodeURIComponent(message));
+            'https://wa.me/5513981113001?text=' + encodeURIComponent(message));
         }
         fragment.append(card);
       });
@@ -158,7 +158,7 @@
     contact.textContent = mode === 'ativas' ? 'Consultar atendimento →' : 'Falar com expansão →';
     contact.href = mode === 'ativas'
       ? 'https://wa.me/5513981113001?text=' + encodeURIComponent('Olá! Quero consultar atendimento WINF na minha cidade.')
-      : 'https://wa.me/5513997815375?text=' + encodeURIComponent('Olá! Quero consultar o território WINF Asset Light™ da minha cidade.');
+      : 'https://wa.me/5513981113001?text=' + encodeURIComponent('Olá! Quero consultar o território WINF Asset Light™ da minha cidade.');
     empty.querySelector('button[data-directory-mode]').hidden = mode === 'territorios';
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.directoryMode === mode)));
   }
@@ -198,7 +198,7 @@
     if (!city) return;
     const message = 'Olá! Quero verificar a disponibilidade para ser o único licenciado WINF Asset Light™ em ' + city +
       '. Gostaria de conhecer o pack digital já preparado, as condições e o processo de ativação.';
-    window.open('https://wa.me/5513997815375?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/5513981113001?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
   window.addEventListener('hashchange', () => {
     if (location.hash === '#territorios') { mode = 'territorios'; render(); }

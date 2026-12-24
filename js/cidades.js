@@ -60,10 +60,10 @@ globalThis.WINF_CIDADES = [
     "status": "ativa",
     "siteAtivo": true,
     "tipoAtendimento": "residencial",
-    "numero": "5515997909049",
+    "numero": "5513981113001",
     "url": "/insulfilm-residencial-sorocaba-sp/",
     "instagram": "https://www.instagram.com/winfselect.sorocaba/",
-    "observacoes": "Atendimento online pela Central WINF no WhatsApp (15) 99790-9049. Agenda e instalação sob consulta.",
+    "observacoes": "Atendimento online pela Central WINF no WhatsApp. Agenda e instalação sob consulta.",
     "disponivelParaAtivacao": false,
     "exemplo": false
   },
@@ -1014,7 +1014,7 @@ globalThis.WINF_CIDADES = [
     "numero": "5513981113001",
     "url": "/insulfilm-residencial-cuiaba-mt/",
     "instagram": "https://www.instagram.com/winfselect.cuiaba/",
-    "observacoes": "Atendimento online pela Central WINF no WhatsApp (13) 98111-3001. Agenda e instalação em Cuiabá sob consulta.",
+    "observacoes": "Atendimento online pela Central WINF no WhatsApp. Agenda e instalação em Cuiabá sob consulta.",
     "disponivelParaAtivacao": false,
     "exemplo": false
   },
@@ -1642,7 +1642,7 @@ globalThis.WINF_UNIDADES_EXTRAS = [
     "numero": "5513981113001",
     "url": "/pelicula-de-controle-solar-pilar-do-sul-sp/",
     "instagram": "https://www.instagram.com/winfselect.pilardosul/",
-    "observacoes": "Atendimento online pela Central WINF no WhatsApp (13) 98111-3001. Agenda e instalação sob consulta.",
+    "observacoes": "Atendimento online pela Central WINF no WhatsApp. Agenda e instalação sob consulta.",
     "disponivelParaAtivacao": false,
     "exemplo": false
   }
