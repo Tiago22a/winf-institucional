@@ -4175,10 +4175,25 @@ document.addEventListener('DOMContentLoaded',()=>{
   const video=document.querySelector('.winf-card-ceramic-video');
   if(!video)return;
   const source=video.querySelector('source[data-src]');
+  function showPoster(video) {
+    if (!video.poster || !video.isConnected) return;
+    const image = document.createElement('img');
+    image.className = video.className;
+    image.alt = '';
+    image.src = video.poster;
+    for (const attr of ['width', 'height', 'aria-hidden']) {
+      if (video.hasAttribute(attr)) image.setAttribute(attr, video.getAttribute(attr));
+    }
+    video.replaceWith(image);
+    video.pause();
+  }
+  video.onerror = () => showPoster(video);
+  if (source) source.onerror = video.onerror;
   if(!source)return;
   const motionOK=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;
   const play=()=>{
     if(!motionOK())return;
+    if(!video.isConnected)return;
     if(!source.src){source.src=source.dataset.src;video.load();}
     const pending=video.play();if(pending?.catch)pending.catch(()=>{});
   };
