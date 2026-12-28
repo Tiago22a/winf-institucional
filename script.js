@@ -156,7 +156,25 @@
     image.addEventListener('error', () => markAssetError(image));
   });
 
+  function showPoster(video) {
+    if (!video.poster || !video.isConnected) return;
+    const image = document.createElement('img');
+    image.className = video.className;
+    image.alt = '';
+    image.src = video.poster;
+    for (const attr of ['width', 'height', 'aria-hidden']) {
+      if (video.hasAttribute(attr)) image.setAttribute(attr, video.getAttribute(attr));
+    }
+    video.replaceWith(image);
+    video.pause();
+  }
+
   const setupVideo = (video) => {
+    if (!video.isConnected) return;
+    video.onerror = () => {
+      videoObserver?.unobserve(video);
+      showPoster(video);
+    };
     const source = video.dataset.src;
     if (source && !video.src) {
       video.src = source;
@@ -164,7 +182,7 @@
     }
     const play = () => video.play().catch(() => {});
     video.addEventListener('canplay', play, { once: true });
-    video.addEventListener('error', () => markAssetError(video));
+
     play();
   };
 
@@ -195,10 +213,8 @@
     const motionOK = window.matchMedia('(min-width: 1024px)').matches &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
       !(navigator.connection && navigator.connection.saveData);
-    heroVideo.addEventListener('error', () => {
-      markAssetError(heroVideo);
-      body.classList.add('assets-missing');
-    });
+    heroVideo.onerror = () => showPoster(heroVideo);
+    if (source) source.onerror = heroVideo.onerror;
     if (source && motionOK) {
       const startHero = () => {
         if (source.src) return;
