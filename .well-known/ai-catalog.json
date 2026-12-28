@@ -1,0 +1,89 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "WINF",
+    "identifier": "winf.com.br",
+    "documentationUrl": "https://winf.com.br/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:winf.com.br:winf-select-especificacao:skill",
+      "displayName": "WINF Select — orientação para películas arquitetônicas",
+      "type": "application/agent-skills+md",
+      "url": "https://winf.com.br/agent-skills/winf-select-especificacao/SKILL.md",
+      "description": "Orientação de consulta ao catálogo WINF Select para comparar películas de controle solar, privacidade, decoração e segurança em vidros residenciais e comerciais.",
+      "representativeQueries": [
+        "Qual película transparente reduz o calor da minha sacada sem escurecer?",
+        "Qual a diferença entre Invisible, DualReflect e BlackPro?",
+        "Que película usar para privacidade em janelas durante o dia e à noite?",
+        "Qual solução WINF ajuda a reter estilhaços de vidro?"
+      ],
+      "tags": [
+        "películas arquitetônicas",
+        "controle solar",
+        "insulfilm",
+        "privacidade",
+        "vidros"
+      ]
+    },
+    {
+      "identifier": "urn:air:winf.com.br:winf-atendimento-local:skill",
+      "displayName": "WINF — localização e solicitação de atendimento",
+      "type": "application/agent-skills+md",
+      "url": "https://winf.com.br/agent-skills/winf-atendimento-local/SKILL.md",
+      "description": "Localize páginas oficiais de atendimento WINF por cidade e prepare informações para solicitar avaliação e orçamento de películas arquitetônicas.",
+      "representativeQueries": [
+        "Onde instalar insulfilm residencial em São Vicente?",
+        "Como pedir orçamento de película para sacada em Santos?",
+        "A WINF atende Praia Grande e Guarujá?",
+        "Onde encontrar atendimento WINF em São Paulo, Sorocaba ou Cuiabá?"
+      ],
+      "tags": [
+        "atendimento",
+        "orçamento",
+        "instalação",
+        "insulfilm residencial",
+        "Brasil"
+      ]
+    },
+    {
+      "identifier": "urn:air:winf.com.br:aerocore-protecao-mobilidade:skill",
+      "displayName": "AeroCore — películas, NeoSkin PPF e Ceramic Armoring",
+      "type": "application/agent-skills+md",
+      "url": "https://winf.com.br/agent-skills/aerocore-protecao-mobilidade/SKILL.md",
+      "description": "Compare categorias oficiais de proteção para vidros, pintura e superfícies no ecossistema AeroCore, incluindo NeoSkin PPF e Ceramic Armoring.",
+      "representativeQueries": [
+        "Qual a diferença entre película automotiva, PPF e revestimento cerâmico?",
+        "Quais são as linhas de insulfilm AeroCore?",
+        "Como comparar NeoSkin Bunker e Apocalypse?",
+        "Onde consultar Ceramic Armoring para proteção de superfícies?"
+      ],
+      "tags": [
+        "automotivo",
+        "window film",
+        "PPF",
+        "revestimento cerâmico",
+        "AeroCore"
+      ]
+    },
+    {
+      "identifier": "urn:air:winf.com.br:winf-partners-licenciamento:skill",
+      "displayName": "WINF Partners — modelos de licenciamento e parcerias",
+      "type": "application/agent-skills+md",
+      "url": "https://winf.com.br/agent-skills/winf-partners-licenciamento/SKILL.md",
+      "description": "Localize informações públicas de licenciamento territorial e relacionamento comercial WINF Partners, distinguindo Asset Light, Kiosk, Flagship, distribuidores e varejistas.",
+      "representativeQueries": [
+        "Como me tornar licenciado WINF Asset Light na minha cidade?",
+        "Qual a diferença entre Asset Light, Kiosk e Flagship?",
+        "Como propor uma parceria de distribuição ou varejo com a WINF?",
+        "Como consultar disponibilidade territorial da WINF Partners?"
+      ],
+      "tags": [
+        "licenciamento",
+        "parcerias B2B",
+        "WINF Partners",
+        "expansão territorial"
+      ]
+    }
+  ]
+}
