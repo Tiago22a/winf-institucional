@@ -360,5 +360,26 @@
     <priority>0.85</priority>
     <image:image><image:loc>https://winf.com.br/images/invisible-poster-1.webp</image:loc><image:title>WINF Select São Vicente — película para vidros residenciais</image:title></image:image>
   </url>
+  <url>
+    <loc>https://winf.com.br/insulfilm-residencial-sao-vicente/pelicula-para-sacada/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://winf.com.br/images/invisible-poster-2.webp</image:loc><image:title>Casa contemporânea com ampla varanda, portas de vidro transparentes e vista externa</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://winf.com.br/insulfilm-residencial-sao-vicente/pelicula-para-reduzir-calor/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://winf.com.br/images/dualreflect-poster-2.webp</image:loc><image:title>Fachada residencial envidraçada com reflexo do céu no vidro, exemplo de acabamento refletivo para controle solar</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://winf.com.br/insulfilm-residencial-sao-vicente/pelicula-para-privacidade/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image><image:loc>https://winf.com.br/images/blackpro-poster-2.webp</image:loc><image:title>Casa de dois pavimentos com grandes janelas de acabamento escuro, ilustrando o efeito visual de película fumê</image:title></image:image>
+  </url>
 </urlset>
 
