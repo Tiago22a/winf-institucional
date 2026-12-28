@@ -127,3 +127,10 @@ body.sv-menu-open .sv-contact-dock{visibility:hidden;pointer-events:none}
  #winf-global-footer{padding-bottom:72px}
 }
 @media(prefers-reduced-motion:reduce){.sv-whatsapp-float{transition:none}.sv-whatsapp-float:hover{transform:none}}
+
+/* Nomes de busca visíveis junto à marca — subtítulo sem duplicar o kicker. */
+.sv-product-copy .sv-product-name{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 3px}
+.sv-product-brand{display:block;max-width:100%;overflow-wrap:anywhere}
+.sv-product-popular{display:block;font:400 clamp(19px,1.65vw,27px)/1.3 Gustavo,Arial,sans-serif;letter-spacing:-.018em;color:#d4d4d8}
+.sv-table-popular{color:#d4d4d8;font-size:inherit}
+@media(max-width:760px){.sv-product-copy .sv-product-name{gap:6px}.sv-product-popular{font-size:20px}}
