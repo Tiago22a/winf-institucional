@@ -16,37 +16,56 @@
 <meta property="og:image:width" content="1229">
 <meta property="og:image:height" content="1536">
 <meta property="og:image:alt" content="WINF Santos • Sua opinião vale 5 estrelas. Avalie no Google.">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#141512;color:white;font:16px Arial,sans-serif;display:grid;place-items:center;min-height:100svh}
-body:before{content:"";position:fixed;inset:-50px;background:linear-gradient(#12100d88,#12100daa),url(arte.webp) center/cover;filter:blur(38px);z-index:-1}
-main{width:min(100%,610px,80svh);min-width:min(100%,360px);position:relative;box-shadow:0 16px 64px #0006}
-img{display:block;width:100%;height:auto}
-a,button{cursor:pointer;font:inherit;color:#101410;border:none}
-.cta,button{position:absolute;left:50%;transform:translateX(-50%)}
-.cta{aspect-ratio:auto;top:63.5%;transform:translate(-50%,-50%);width:max(62.5%,min(88%,320px));height:clamp(7%,44px,9%);background:#b6f354;display:grid;place-items:center;border-radius:100px;text-decoration:none;font-size:clamp(15px,3.8vw,18px);font-weight:800;text-transform:uppercase}
-.cta:hover{background:#caff78}
-:focus-visible{outline:3px solid white;outline-offset:3px}
-main button:not(.cta){top:68.25%;width:18.4%;aspect-ratio:1;background:white;border-radius:5%;padding:0}
-button img{border-radius:inherit}
-dialog{width:min(90%,420px);border:0;border-radius:24px;text-align:center;padding:22px;color:#161815}
-dialog::backdrop{background:#000c}
-dialog button:not(.cta){position:static;transform:none;aspect-ratio:auto;background:#b6f354;border-radius:36px;width:100%;padding:14px;font-weight:bold}
-dialog button:focus-visible{outline-color:#111}
-h1,p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:480px){main button:not(.cta){top:68.35%;width:18.3%}}
-</style>
-<meta name="robots" content="noindex"></head>
-<body>
-<main>
-<h1>Sua opinião vale 5 estrelas // WINF Santos</h1><p>Ajude a WINF a crescer e outras pessoas a escolherem com confiança.</p>
-<img src="arte.webp" width="1229" height="1536" alt="WINF Santos • Cinco estrelas douradas. Compartilhe sua experiência no Google.">
-<a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJ6zDPIbgDzpQR_WJWS_tibQ8">Deixar minha avaliação</a>
-<button type="button" aria-label="Ampliar QR Code" aria-haspopup="dialog" onclick="document.querySelector('dialog').showModal()"><img src="qr.png" alt=""></button>
-</main>
-<dialog aria-label="QR Code da WINF Santos">
-<strong>WINF Santos</strong>
-<img src="qr.png" alt="QR Code para https://winf.com.br/pelicula-de-controle-solar-santos-sp/avaliacao/">
-<form method="dialog"><button>Fechar</button></form>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="avaliacao.css">
+<script defer src="avaliacao.js"></script>
+</head>
+<body class="bg-[#0c1114] text-white">
+<div class="scene relative isolate flex min-h-svh flex-col overflow-hidden">
+  <img src="/images/invisible-poster-2.webp" fetchpriority="high" alt="" class="photo absolute inset-0 -z-20 size-full object-cover">
+  <header class="flex items-center justify-between gap-3">
+    <div class="flex items-center gap-4 sm:gap-6">
+      <img src="/winf-logo.svg" width="109" height="36" alt="WINF" class="w-20 sm:w-28">
+      <span class="border-l border-white/40 pl-4 text-sm font-medium sm:pl-6 sm:text-lg">Santos</span>
+    </div>
+    <button hidden id="share" class="glass flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium" aria-label="Compartilhar link da página">
+      <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
+      <span class="hidden sm:inline">Compartilhar</span>
+    </button>
+  </header>
+  <main class="flex flex-1 flex-col justify-center">
+    <section aria-labelledby="title">
+      <div class="stars flex gap-1.5 text-[#ffca38]" aria-hidden="true">
+        <svg width="0" height="0" class="absolute"><symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 15.4 8.2 23.5 9.3 17.6 15 19 23 12 19.1 5 23 6.4 15 .5 9.3 8.6 8.2Z"/></symbol></svg>
+        <svg class="size-7 sm:size-9"><use href="#star"/></svg>
+        <svg class="size-7 sm:size-9"><use href="#star"/></svg>
+        <svg class="size-7 sm:size-9"><use href="#star"/></svg>
+        <svg class="size-7 sm:size-9"><use href="#star"/></svg>
+        <svg class="size-7 sm:size-9"><use href="#star"/></svg>
+      </div>
+      <h1 id="title" class="mt-5 font-medium">Sua opinião<br><span class="text-[#bbf55d]">vale 5 estrelas.</span></h1>
+      <p class="mt-5 max-w-[24em] text-base leading-relaxed text-white/90 sm:text-xl">Ajude a WINF a crescer e outras pessoas a escolherem com confiança.</p>
+      <a class="cta mt-7 inline-flex min-h-15 w-full items-center justify-center gap-5 rounded-full bg-[#bbf55d] px-6 text-lg font-bold text-[#111910] transition hover:bg-[#d0ff89] sm:mt-9 sm:w-auto sm:px-9" href="https://search.google.com/local/writereview?placeid=ChIJ6zDPIbgDzpQR_WJWS_tibQ8">
+        Deixar minha avaliação
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+      </a>
+      <p class="mt-4 text-sm text-white/80">Você escolhe a nota e escreve seu comentário no Google.</p>
+    </section>
+    <a id="qr" href="qr.png" class="glass flex items-center gap-4 rounded-3xl p-3 pr-5" aria-label="Ampliar QR Code da página de avaliação">
+      <img class="size-20 rounded-xl sm:size-24" src="qr.png" width="96" height="96" alt="">
+      <div class="flex-1"><strong class="block text-base font-medium">Avaliar pelo celular</strong>
+        <span class="mt-1 block text-sm text-white/80">Aponte a câmera ou<br>toque para ampliar.</span>
+      </div>
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+    </a>
+  </main>
+</div>
+<dialog id="zoom" aria-labelledby="qr-title" class="m-auto w-[min(90vw,410px)] rounded-3xl bg-white p-6 text-center text-black backdrop:bg-black/80">
+  <h2 id="qr-title" class="text-xl font-bold">WINF Santos</h2>
+  <p class="mt-2 text-sm">Aponte a câmera para abrir esta página.</p>
+  <img src="qr.png" alt="QR Code da página de avaliação da WINF Santos" class="mx-auto w-full max-w-[56svh]">
+  <form method="dialog"><button class="w-full rounded-full bg-[#bbf55d] p-3 font-bold">Fechar</button></form>
 </dialog>
-</body></html>
+<p id="status" role="status" class="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-white px-5 py-3 text-center text-sm text-black shadow-xl empty:hidden"></p>
+</body>
+</html>
