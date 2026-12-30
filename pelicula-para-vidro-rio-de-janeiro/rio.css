@@ -1,0 +1,88 @@
+/* WINF Select Rio — local layout; institutional header, menu and footer are shared. */
+.rio-page{--rio-muted:#b8babf;--rio-line:#ffffff25;--rio-space:clamp(22px,5vw,76px);background:#08090a;color:#fff}
+.rio-page .hidden{display:none!important}
+.rio-page :focus-visible{outline:2px solid #fff;outline-offset:5px}
+.rio-page img{max-width:100%}
+.rio-page p{margin:0}
+.rio-page h1,.rio-page h2,.rio-page h3{margin:0}
+.rio-shell{width:min(100%,1280px);margin-inline:auto}
+.rio-section{padding:clamp(65px,9vw,132px) var(--rio-space);border-top:1px solid var(--rio-line);scroll-margin-top:20px}
+.rio-section h2{font:300 clamp(34px,4.8vw,72px)/1.05 Gustavo,Arial,sans-serif;letter-spacing:-.045em}
+.rio-section h2 em{font-style:normal;color:#a9aaad}
+.rio-eyebrow{font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.17em;text-transform:uppercase;color:#c9cbd0;margin-bottom:22px!important}
+.rio-section p:not(.rio-eyebrow){font:400 clamp(15px,1.2vw,17px)/1.78 Gustavo,Arial,sans-serif;color:var(--rio-muted)}
+.rio-section h2+p,.rio-section p+p{margin-top:22px!important}
+.rio-section strong{color:#f4f4f4;font-weight:500}
+.rio-split{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,6vw,95px);align-items:start}
+.rio-link{display:inline-block;margin-top:26px;padding-bottom:5px;border-bottom:1px solid #a7a7aa;color:#f4f4f4;font:500 13px/1.5 Gustavo,Arial,sans-serif;letter-spacing:.04em}
+.rio-link:hover{border-color:#fff;color:#fff}
+.rio-button{display:inline-flex;align-items:center;min-height:45px;border:1px solid #ffffff72;padding:12px 22px;font:500 12px/1.4 Gustavo,Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase;margin-top:25px}
+.rio-button:hover{background:#fff;color:#08090a}
+.rio-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;min-height:100svh;overflow:hidden;padding:clamp(20px,3vw,45px) var(--rio-space) 20px;isolation:isolate}
+.rio-hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0b0c0d url('/images/dualreflect-poster-1.webp') center/cover no-repeat}
+.rio-hero-media video{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transform:scale(1.025)}
+.rio-hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0009 0%,#0005 22%,#0008 62%,#000e 100%),radial-gradient(ellipse at center,#0004,#0007)}
+.rio-hero-copy{text-align:center;width:min(100%,1120px);margin:auto;padding:clamp(44px,8vh,100px) 0;position:relative;text-shadow:0 3px 28px #000a}
+.rio-hero-copy .rio-eyebrow{color:#efefef}
+.rio-hero h1{font:300 clamp(39px,7.15vw,110px)/.99 Gustavo,Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase;text-wrap:balance}
+.rio-hero-lead{max-width:685px;margin:27px auto 0!important;font:400 clamp(15px,1.35vw,20px)/1.65 Gustavo,Arial,sans-serif;color:#efefef}
+.rio-hero-note{font:400 11px/1.5 Gustavo,Arial,sans-serif;color:#d4d6d8;margin-top:18px!important}
+.rio-hero-bottom{width:100%}
+.rio-ticker{overflow:hidden;border-block:1px solid #ffffff36;padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rio-ticker>div{display:flex;align-items:center;gap:32px;width:max-content;animation:rio-ticker 45s linear infinite;color:#e4e4e5;font:400 14px/1.3 'JetBrains Mono',monospace;letter-spacing:.16em;white-space:nowrap}
+.rio-ticker i{font-style:normal;font-size:7px;color:#a6a7aa}
+@keyframes rio-ticker{to{transform:translateX(calc(-50% - 16px))}}
+.rio-frame{display:flex;justify-content:space-between;padding-top:17px;font:400 10px/1.5 'JetBrains Mono',monospace;color:#d0d0d2;letter-spacing:.12em}
+.rio-service-strip{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--rio-space);border-block:1px solid var(--rio-line);background:#101214;color:#d5d5d8;font-size:13px}
+.rio-service-strip>span,.rio-service-strip>a{white-space:nowrap;font:600 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.06em}
+.rio-service-strip a{border-bottom:1px solid #818286;padding:4px 0}
+.rio-breadcrumb{padding:23px var(--rio-space);max-width:none;color:#aaa;font-size:12px}
+.rio-breadcrumb nav{display:flex;gap:12px;flex-wrap:wrap}
+.rio-breadcrumb a:hover{color:#fff}
+.rio-intro{background:#0a0b0d}
+.rio-feature{background:#111214}
+.rio-feature-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:clamp(28px,5vw,75px)}
+.rio-feature figure{position:relative;margin:0}
+.rio-feature figure img{width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;display:block;filter:saturate(.8)}
+.rio-feature figcaption{position:absolute;bottom:0;left:0;background:#000c;padding:9px 14px;font:400 10px/1.5 'JetBrains Mono',monospace}
+.rio-application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;gap:1px;background:var(--rio-line);border:1px solid var(--rio-line)}
+.rio-application-grid>a{min-height:235px;background:#101214;padding:clamp(24px,3.3vw,46px);display:flex;flex-direction:column;transition:background .2s}
+.rio-application-grid>a:hover{background:#191b1e}
+.rio-application-grid span{font:500 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#c6c8cd}
+.rio-application-grid h3{font:400 clamp(24px,2.7vw,38px)/1.15 Gustavo,Arial,sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+.rio-application-grid b{font-size:12px;font-weight:500;margin-top:22px}
+.rio-products{background:#0a0b0c}
+.rio-section-heading{align-items:end;margin-bottom:38px}
+.rio-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.rio-product{border:1px solid #ffffff30;background:#101214;display:flex;flex-direction:column;min-width:0}
+.rio-product-image{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1.48;overflow:hidden;background:#202225;isolation:isolate}
+.rio-product-image:after{content:"";position:absolute;inset:0;background:#0003;z-index:-1}
+.rio-product-image .rio-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.68);transition:filter .35s,transform .5s}
+.rio-product-image .rio-product-logo{width:min(55%,190px);height:auto;max-height:52px;object-fit:contain;filter:drop-shadow(0 3px 12px #0009)}
+.rio-product:hover .rio-photo{filter:brightness(.95);transform:scale(1.035)}
+.rio-product-copy{padding:25px;display:flex;flex-direction:column;flex:1}
+.rio-product-copy h3{font:400 24px/1.25 Gustavo,Arial,sans-serif}
+.rio-product-copy .rio-type{font:500 13px/1.5 Gustavo,Arial,sans-serif!important;color:#e1e2e5!important;margin:6px 0 17px!important}
+.rio-product-copy p:not(.rio-type){font-size:14px!important}
+.rio-product-copy .rio-link{margin-top:auto;padding-top:24px;align-self:flex-start;font-size:12px}
+.rio-page .rio-caption{font-size:12px!important;color:#9ea0a5!important;margin-top:21px!important}
+.rio-regions{background:#111214}
+.rio-region-list>div{border-top:1px solid var(--rio-line);padding:19px 0}
+.rio-region-list h3{font:500 19px/1.4 Gustavo,Arial,sans-serif;margin:0 0 7px}
+.rio-region-list p{font-size:14px!important}
+.rio-faq{display:grid;grid-template-columns:.76fr 1.24fr;gap:clamp(30px,6vw,85px)}
+.rio-faq-list details{border-top:1px solid var(--rio-line)}
+.rio-faq-list details:last-child{border-bottom:1px solid var(--rio-line)}
+.rio-faq-list summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;padding:20px 0;font:500 16px/1.5 Gustavo,Arial,sans-serif}
+.rio-faq-list summary::-webkit-details-marker{display:none}
+.rio-faq-list summary span{font-size:22px;font-weight:300;transition:transform .2s}
+.rio-faq-list details[open] summary span{transform:rotate(45deg)}
+.rio-faq-list details p{padding:0 28px 21px 0;font-size:15px!important}
+.rio-quote{background:#101214}
+.rio-quote .santos-quote-form{width:100%;margin:0;gap:16px}
+.rio-quote .santos-quote-form .rio-full{grid-column:1/-1}
+.rio-quote .santos-quote-form p{font-size:12px!important}
+.rio-page #winf-global-footer{padding-bottom:85px}
+@media(max-width:850px){.rio-split,.rio-feature-grid,.rio-faq{grid-template-columns:1fr;gap:32px}.rio-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rio-service-strip{flex-wrap:wrap;gap:8px 18px}.rio-service-strip p{width:100%;order:3}.rio-hero h1{font-size:clamp(37px,8vw,68px)}}
+@media(max-width:550px){.rio-hero{padding-inline:19px}.rio-hero-copy{padding:36px 0 45px}.rio-hero h1{font-size:clamp(32px,9.6vw,51px);line-height:1.04}.rio-hero-lead{font-size:15px;margin-top:20px!important}.rio-hero-note{font-size:10px}.rio-ticker>div{font-size:11px;gap:22px}.rio-ticker{padding:10px 0}.rio-application-grid,.rio-product-grid{grid-template-columns:1fr}.rio-product-image{aspect-ratio:1.65}.rio-application-grid>a{min-height:0}.rio-feature figure img{aspect-ratio:1.18}.rio-quote .santos-quote-form{padding:18px}.rio-page #winf-global-footer{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){.rio-page{scroll-behavior:auto}.rio-ticker>div{animation:none}.rio-product-image .rio-photo,.rio-application-grid>a{transition:none}.rio-hero-media video{display:none}}
