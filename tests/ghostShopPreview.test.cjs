@@ -67,7 +67,7 @@ test('estilos de loja e teaser não têm blocos CSS desbalanceados',()=>{
  }
 });
 
-test('GHOST SHOP™ aparece diretamente nos sete rodapés territoriais e no sitemap',()=>{
+test('GHOST SHOP™ aparece diretamente nos sete rodapés territoriais',()=>{
  const cidades=[
   'pelicula-de-controle-solar-santos-sp/index.html',
   'pelicula-de-controle-solar-praia-grande-sp/index.html',
@@ -82,7 +82,7 @@ test('GHOST SHOP™ aparece diretamente nos sete rodapés territoriais e no site
   assert.ok(markup.includes('href="/ghost-shop/"'),cidade);
   assert.ok(!markup.includes('GHOST SHOP™ / EM IMPLANTAÇÃO'),cidade);
  }
- assert.match(read('sitemap.xml'),/<loc>https:\/\/winf\.com\.br\/ghost-shop\/<\/loc>/);
+
 });
 
 test('site institucional apresenta campanha original e CTA para vitrine reservada',()=>{
@@ -91,4 +91,10 @@ test('site institucional apresenta campanha original e CTA para vitrine reservad
  assert.ok(html.includes('href="/ghost-shop/vitrine/"'));
  assert.ok(html.includes('href="https://painel-os.winf.com.br/login/"'));
  assert.ok(!html.includes('add-to-cart')&&!html.includes('checkout/'));
+});
+
+test('GHOST SHOP™ e vitrine permanecem acessíveis, mas fora da indexação',()=>{
+ assert.match(html, /<meta\s+name="robots"\s+content="noindex,follow"\s*\/?\s*>/i);
+ assert.match(vitrine, /<meta\s+name="robots"\s+content="noindex,follow"\s*\/?\s*>/i);
+ assert.doesNotMatch(read('sitemap.xml'), /<loc>https:\/\/winf\.com\.br\/ghost-shop(?:\/[^<]*)?<\/loc>/i);
 });
