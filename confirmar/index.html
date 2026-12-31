@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Confirmar agendamento | WINF™</title>
+  <link rel="icon" href="/winf-logo.svg">
+  <style>
+    @font-face{font-family:Gustavo;src:url(/fonts/gustavo-regular.otf)}
+    @font-face{font-family:JetBrains;src:url(/fonts/jetbrains-mono-var.woff2)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#242424,black 75%);color:white;font:18px Gustavo,Arial,sans-serif}
+    main{width:min(100%,540px);padding:48px 24px}
+    img{margin-bottom:64px;filter:brightness(0) invert(1)}
+    small{font:12px JetBrains,monospace;letter-spacing:.14em;color:#aaa}
+    h1{font-size:clamp(36px,8vw,54px);line-height:1.04;letter-spacing:-.04em;font-weight:400;margin:16px 0 32px}
+    time{display:block;border-block:1px solid #444;padding:24px 0;font-size:24px;line-height:1.5}
+    p{color:#bbb;line-height:1.5}
+    button{font:inherit;cursor:pointer;background:white;color:black;border:0;border-radius:40px;width:100%;padding:18px;margin-top:12px}
+    button:hover{background:#ddd}
+    button:disabled{opacity:.6}
+    [hidden]{display:none}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/"><img src="/winf-logo.svg" width="109" height="36" alt="WINF"></a>
+    <div><small>AGENDA / WINF™</small></div>
+    <h1>Confirme seu agendamento</h1>
+    <time hidden></time>
+    <p role="status">Confira o dia e o horário. Se precisar remarcar, fale com quem enviou o link.</p>
+    <button hidden>Confirmar presença →</button>
+  </main>
+  <script type="module">
+    const query = new URLSearchParams(location.search);
+    const [uid, day, time, token] = ['uid','dia','hora','token'].map(key => query.get(key) || '');
+    const date = new Date(day + 'T12:00:00');
+    const heading = document.querySelector('h1');
+    const info = document.querySelector('p');
+    const slot = document.querySelector('time');
+    const button = document.querySelector('button');
+    function unavailable() {
+      heading.textContent = 'Link indisponível';
+      info.textContent = 'O link pode ter sido usado ou o agendamento pode ter mudado. Confira com quem enviou o link.';
+      button.hidden = slot.hidden = true;
+    }
+
+    if (!/^[\w-]{1,128}$/.test(uid) || !/^[a-f0-9]{32}$/.test(token) ||
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day) ||
+        !Number.isFinite(+date) || date.getDate() !== Number(day.slice(-2))) {
+      unavailable();
+    } else {
+      slot.dateTime = day + 'T' + time;
+      slot.textContent = date.toLocaleDateString('pt-BR', {dateStyle:'full'}) + ' às ' + time;
+      button.hidden = slot.hidden = false;
+      button.onclick = async () => {
+        button.disabled = true;
+        button.textContent = 'Confirmando…';
+        try {
+          const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js');
+          const { getFirestore, doc, updateDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+          const db = getFirestore(initializeApp({
+            projectId: 'winf-auth',
+            apiKey: 'AIzaSyBs5nRf528evxnNQUIsxf8Ygrkzxi1KEv4',
+            appId: '1:218399040481:web:1f971f1a71a70812c728a0'
+          }, 'confirmar'));
+          await updateDoc(doc(db, 'agenda', uid, 'dias', day), {
+            lastConfirmation: token,
+            ['confirmations.' + token]: {time, confirmed:true}
+          });
+          button.hidden = true;
+          heading.textContent = 'Presença confirmada';
+          info.textContent = 'Recebemos sua confirmação. Até lá!';
+        } catch (error) {
+          if (['permission-denied','not-found'].includes(error.code)) return unavailable();
+          info.textContent = 'Não foi possível confirmar. Confira sua conexão e tente novamente.';
+          button.textContent = 'Tentar novamente';
+          button.disabled = false;
+        }
+      };
+    }
+  </script>
+</body>
+</html>
