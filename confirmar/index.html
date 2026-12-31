@@ -11,36 +11,108 @@
     @font-face{font-family:Gustavo;src:url(/fonts/gustavo-regular.otf)}
     @font-face{font-family:JetBrains;src:url(/fonts/jetbrains-mono-var.woff2)}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#242424,black 75%);color:white;font:18px Gustavo,Arial,sans-serif}
-    main{width:min(100%,540px);padding:48px 24px}
-    img{margin-bottom:64px;filter:brightness(0) invert(1)}
-    small{font:12px JetBrains,monospace;letter-spacing:.14em;color:#aaa}
-    h1{font-size:clamp(36px,8vw,54px);line-height:1.04;letter-spacing:-.04em;font-weight:400;margin:16px 0 32px}
-    time{display:block;border-block:1px solid #444;padding:24px 0;font-size:24px;line-height:1.5}
-    p{color:#bbb;line-height:1.5}
-    button{font:inherit;cursor:pointer;background:white;color:black;border:0;border-radius:40px;width:100%;padding:18px;margin-top:12px}
-    button:hover{background:#ddd}
-    button:disabled{opacity:.6}
-    [hidden]{display:none}
+    [hidden]{display:none!important}
+    body{margin:0;min-height:100svh;background:#070808;color:white;font:18px Gustavo,Arial,sans-serif;
+      display:flex;flex-direction:column;padding:clamp(24px,4vw,60px) 7vw}
+    .scene,.scene::after,video{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+    .scene{z-index:-1;background:center/cover url(/images/dualreflect-poster-1.webp)}
+    video{object-fit:cover}
+    .scene::after{content:"";background:linear-gradient(90deg,#050708fa 0%,#050708db 32%,transparent 84%),
+      linear-gradient(#0007,transparent 30%,#0002 65%,#000b)}
+    header,footer,time,button,small{display:flex;align-items:center;justify-content:space-between}
+    img{display:block}
+    main{margin:auto 0;padding:48px 0;width:min(100%,440px)}
+    small,footer,time em{font:11px JetBrains,monospace;text-transform:uppercase;letter-spacing:.14em}
+    small{justify-content:flex-start;gap:12px}
+    small::before{content:"";width:30px;height:1px;background:currentColor}
+    h1{font-size:clamp(38px,5.4vw,82px);font-weight:400;letter-spacing:-.055em;line-height:1.01;margin:20px 0 36px;width:min(120%,80vw)}
+    time{border-block:1px solid #ffffff50;padding:20px 0;gap:10px;font-size:clamp(19px,2vw,26px)}
+    time em{display:block;color:#ccc;margin-bottom:7px;font-size:10px}
+    time > span:last-child{padding-left:7%;border-left:1px solid #ffffff50}
+    p{color:#e0e0e0;line-height:1.5;font-size:17px;margin:24px 0}
+    button{font:inherit;cursor:pointer;color:white;background:#08090966;border:1px solid #ffffff80;border-radius:40px;padding:0;justify-content:center}
+    #motion{width:44px;height:44px}
+    #motion.playing .play,#motion:not(.playing) .pause{display:none}
+    #submit{background:white;color:black;gap:20px;width:100%;padding:17px}
+    #submit:not(:disabled)::after{content:"→";font:22px/1 Arial}
+    #submit:disabled{opacity:.75;cursor:wait}
+    button:focus-visible{outline:3px solid white;outline-offset:5px}
+    footer{color:#ddd;font-size:10px;gap:20px}
+    footer::before{content:"";height:1px;background:#ffffff42;flex:1}
+    .done small{color:#afffd2}
+    .done small::before{content:"✓";background:none;width:auto;height:auto;font-size:20px}
+    @media(max-width:800px){
+      .scene::after{background:linear-gradient(#0006,#06080822 12%,#060808df 35%,#060808 88%)}
+      .scene,video{height:60svh;object-position:42% center;background-position:42% center}
+      main{padding:clamp(70px,15svh,160px) 0 36px;margin:auto auto 0}
+      h1{font-size:clamp(36px,10vw,58px);width:100%;margin:16px 0 26px}
+      img{width:90px;height:auto}
+      p{font-size:16px;margin:20px 0}
+      time{padding:16px 0}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+      main,.done h1{animation:rise .55s ease-out both}
+      time{animation:rise .45s .1s ease-out both}
+      #submit{animation:rise .45s .18s ease-out both}
+      button,#submit::after{transition:transform .22s}
+      #submit:hover::after{transform:translateX(5px)}
+      button:active{transform:scale(.98)}
+    }
   </style>
 </head>
 <body>
-  <main>
+  <div class="scene" aria-hidden="true">
+    <video muted playsinline loop preload="none" poster="/images/dualreflect-poster-1.webp"></video>
+  </div>
+  <header>
     <a href="/"><img src="/winf-logo.svg" width="109" height="36" alt="WINF"></a>
-    <div><small>AGENDA / WINF™</small></div>
+    <button id="motion" hidden aria-label="Reproduzir vídeo de fundo">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M4 3h3v12H4zM11 3h3v12h-3z"/>
+        <path class="play" d="M5 2v14l11-7z"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <small>Agenda / WINF™</small>
     <h1>Confirme seu agendamento</h1>
-    <time hidden></time>
-    <p role="status">Confira o dia e o horário. Se precisar remarcar, fale com quem enviou o link.</p>
-    <button hidden>Confirmar presença →</button>
+    <time hidden>
+      <span><em id="weekday"></em><span id="day"></span></span>
+      <span><em>Horário</em><span id="hour"></span></span>
+    </time>
+    <p role="status">Confira a data e o horário. Se precisar remarcar, fale com quem enviou o link.</p>
+    <button id="submit" hidden>Confirmar presença</button>
   </main>
+  <footer>WINF™ / Window Film</footer>
   <script type="module">
+    const video = document.querySelector('video');
+    const motion = document.querySelector('#motion');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function playBackground() {
+      if (!video.src) video.src = '/videos/dualreflect-hero.mp4';
+      video.play().catch(() => { if (video.error) motion.hidden = true; });
+    }
+    function syncMotion() {
+      motion.classList.toggle('playing', !video.paused);
+      motion.setAttribute('aria-label', video.paused ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo');
+    }
+    video.onplaying = video.onpause = syncMotion;
+    video.onerror = () => { video.hidden = motion.hidden = true; };
+    motion.onclick = () => video.paused ? playBackground() : video.pause();
+    reduceMotion.onchange = () => { if (reduceMotion.matches) video.pause(); };
+    if (video.canPlayType('video/mp4')) {
+      motion.hidden = false;
+      if (!reduceMotion.matches && !navigator.connection?.saveData) playBackground();
+    }
+
     const query = new URLSearchParams(location.search);
     const [uid, day, time, token] = ['uid','dia','hora','token'].map(key => query.get(key) || '');
     const date = new Date(day + 'T12:00:00');
     const heading = document.querySelector('h1');
     const info = document.querySelector('p');
     const slot = document.querySelector('time');
-    const button = document.querySelector('button');
+    const button = document.querySelector('#submit');
     function unavailable() {
       heading.textContent = 'Link indisponível';
       info.textContent = 'O link pode ter sido usado ou o agendamento pode ter mudado. Confira com quem enviou o link.';
@@ -53,7 +125,9 @@
       unavailable();
     } else {
       slot.dateTime = day + 'T' + time;
-      slot.textContent = date.toLocaleDateString('pt-BR', {dateStyle:'full'}) + ' às ' + time;
+      document.querySelector('#weekday').textContent = date.toLocaleDateString('pt-BR', {weekday:'long'});
+      document.querySelector('#day').textContent = date.toLocaleDateString('pt-BR', {dateStyle:'long'});
+      document.querySelector('#hour').textContent = time;
       button.hidden = slot.hidden = false;
       button.onclick = async () => {
         button.disabled = true;
@@ -71,6 +145,7 @@
             ['confirmations.' + token]: {time, confirmed:true}
           });
           button.hidden = true;
+          document.body.classList.add('done');
           heading.textContent = 'Presença confirmada';
           info.textContent = 'Recebemos sua confirmação. Até lá!';
         } catch (error) {
