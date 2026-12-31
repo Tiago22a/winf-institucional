@@ -81,7 +81,9 @@
     #quote details[open]{border-bottom:1px solid #ffffff30;padding-bottom:12px}
     #quote div{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
     #quote span{flex:none}
-    #quote > div:nth-child(3){font-size:19px;color:white;flex-wrap:wrap}
+    #quote .customer{display:block;color:white;font-size:19px;border-bottom:1px solid #ffffff30;padding-bottom:12px;margin-bottom:10px}
+    #quote .customer::before{content:"Cliente";display:block;font:10px JetBrains,monospace;text-transform:uppercase;letter-spacing:.14em;color:#ccc;margin-bottom:4px}
+    #quote > .total{font-size:19px;color:white;flex-wrap:wrap}
     #quote > div:last-child{font-size:15px;color:#ccc}
     #quote details[open] + div,#quote div:empty{display:none}
     body:has(#quote:not([hidden])) main{padding-block:28px}
@@ -202,7 +204,15 @@
           q.paymentMethod, parts > 1 && parts + '× de ' + brl.format(q.totalAmount / parts)].filter(Boolean).join(' · ');
         const product = document.createElement('div');
         product.textContent = q.items[0].description + (q.items.length > 1 ? ' + ' + (q.items.length - 1) : '');
+        total.className = 'total';
         panel.replaceChildren(details, product, total, terms);
+        const name = typeof q.customerName === 'string' ? q.customerName.trim() : '';
+        if (name) {
+          const customer = document.createElement('strong');
+          customer.className = 'customer';
+          customer.textContent = name;
+          panel.prepend(customer);
+        }
         if (!button.disabled && !button.hidden && !panel.hidden) info.textContent = 'Você confirma apenas a presença. Para alterar o serviço, fale com quem enviou o link.';
       } catch {
         panel.textContent = 'Orçamento indisponível. Peça uma cópia a quem enviou o link.';
