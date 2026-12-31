@@ -75,6 +75,21 @@
       #submit:hover::after{transform:translateX(5px)}
       button:active{transform:scale(.98)}
     }
+    #quote{background:#101112ed;border:1px solid #ffffff36;padding:16px 20px;margin-top:18px;
+      border-radius:14px;line-height:1.45;font-size:16px;overflow-wrap:anywhere;color:#ddd}
+    #quote summary{cursor:pointer;font:12px JetBrains,monospace;letter-spacing:.04em;color:#eee;padding:5px 0}
+    #quote details[open]{border-bottom:1px solid #ffffff30;padding-bottom:12px}
+    #quote div{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+    #quote span{flex:none}
+    #quote > div:nth-child(3){font-size:19px;color:white;flex-wrap:wrap}
+    #quote > div:last-child{font-size:15px;color:#ccc}
+    #quote details[open] + div,#quote div:empty{display:none}
+    body:has(#quote:not([hidden])) main{padding-block:28px}
+    body:has(#quote:not([hidden])) h1{font-size:clamp(36px,5vw,58px);margin:14px 0 22px}
+    @media(max-width:800px){
+      body:has(#quote:not([hidden])) .scene::after{background:linear-gradient(#0005,#060808ed 27%,#060808 75%)}
+      body:has(#quote:not([hidden])) main{padding-top:64px}
+    }
   </style>
 </head>
 <body>
@@ -97,6 +112,7 @@
       <span><em id="weekday"></em><span id="day"></span></span>
       <span><em>Horário</em><span id="hour"></span></span>
     </time>
+    <section id="quote" aria-label="Resumo do orçamento" aria-live="polite" hidden>Carregando orçamento…</section>
     <p role="status">Confira a data e o horário. Se precisar remarcar, fale com quem enviou o link.</p>
     <button id="submit" hidden>Confirmar presença</button>
   </main>
@@ -129,7 +145,71 @@
     const info = document.querySelector('p');
     const slot = document.querySelector('time');
     const button = document.querySelector('#submit');
+    let connection;
+    async function firebase() {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js');
+      const api = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+      const db = api.getFirestore(initializeApp({
+        projectId: 'winf-auth',
+        apiKey: 'AIzaSyBs5nRf528evxnNQUIsxf8Ygrkzxi1KEv4',
+        appId: '1:218399040481:web:1f971f1a71a70812c728a0'
+      }, 'confirmar'));
+      return {db, api};
+    }
+    function connect() {
+      return connection ??= firebase().catch(error => {
+        connection = undefined;
+        throw error;
+      });
+    }
+
+    const panel = document.querySelector('#quote');
+    const brl = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'});
+    async function showQuote() {
+      const ref = new URLSearchParams(location.hash.slice(1));
+      if (!ref.has('id')) return;
+      panel.hidden = false;
+      const id = ref.get('id'), uf = ref.get('uf') || '', city = ref.get('city') || '';
+      try {
+        if (!/^[2-9A-HJKMNP-Z]{4}(-[2-9A-HJKMNP-Z]{4}){2}$/.test(id) ||
+            !/^[A-Z]{2}$/.test(uf) || !/^[a-z0-9-]{1,120}$/.test(city)) throw Error();
+        const {api, db} = await connect();
+        const snapshot = await api.getDoc(api.doc(db,'orcamentosPublicos',uf,city,id));
+        const q = snapshot.data();
+        if (!q || q.id !== id || q.licenseeUid !== uid || !Number.isFinite(q.totalAmount) ||
+            !Array.isArray(q.items) || !q.items.length) throw Error();
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Orçamento · ' + id;
+        details.append(summary);
+        function row(label, value) {
+          const line = document.createElement('div');
+          const amount = document.createElement('span');
+          amount.textContent = value;
+          line.append(label, amount);
+          return line;
+        }
+        for (const item of q.items) {
+          const qty = Number(item.quantity);
+          if (!Number.isFinite(qty * item.unitPrice)) throw Error();
+          details.append(row(qty.toLocaleString('pt-BR') + ' × ' + item.description, brl.format(qty * item.unitPrice)));
+        }
+        if (q.discount > 0) details.append(row('Desconto', '− ' + brl.format(q.discount)));
+        const total = row('Total do orçamento', brl.format(q.totalAmount));
+        const terms = document.createElement('div');
+        const parts = Number(q.installments);
+        terms.textContent = [Number(q.sqMeters) > 0 && Number(q.sqMeters).toLocaleString('pt-BR') + ' m²',
+          q.paymentMethod, parts > 1 && parts + '× de ' + brl.format(q.totalAmount / parts)].filter(Boolean).join(' · ');
+        const product = document.createElement('div');
+        product.textContent = q.items[0].description + (q.items.length > 1 ? ' + ' + (q.items.length - 1) : '');
+        panel.replaceChildren(details, product, total, terms);
+        if (!button.disabled && !button.hidden && !panel.hidden) info.textContent = 'Você confirma apenas a presença. Para alterar o serviço, fale com quem enviou o link.';
+      } catch {
+        panel.textContent = 'Orçamento indisponível. Peça uma cópia a quem enviou o link.';
+      }
+    }
     function unavailable() {
+      panel.hidden = true;
       heading.textContent = 'Link indisponível';
       info.textContent = 'O link pode ter sido usado ou o agendamento pode ter mudado. Confira com quem enviou o link.';
       button.hidden = slot.hidden = true;
@@ -145,17 +225,12 @@
       document.querySelector('#day').textContent = date.toLocaleDateString('pt-BR', {dateStyle:'long'});
       document.querySelector('#hour').textContent = time;
       button.hidden = slot.hidden = false;
+      showQuote();
       button.onclick = async () => {
         button.disabled = true;
         button.textContent = 'Confirmando…';
         try {
-          const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js');
-          const { getFirestore, doc, updateDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
-          const db = getFirestore(initializeApp({
-            projectId: 'winf-auth',
-            apiKey: 'AIzaSyBs5nRf528evxnNQUIsxf8Ygrkzxi1KEv4',
-            appId: '1:218399040481:web:1f971f1a71a70812c728a0'
-          }, 'confirmar'));
+          const {db, api: {doc, updateDoc}} = await connect();
           await updateDoc(doc(db, 'agenda', uid, 'dias', day), {
             lastConfirmation: token,
             ['confirmations.' + token]: {time, confirmed:true}
