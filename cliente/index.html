@@ -107,10 +107,6 @@
 
       <div class="relative w-full flex justify-between items-center z-10">
         <div class="flex items-center gap-4 md:gap-8">
-          <button onclick="goBack()" class="text-zinc-500 hover:text-white transition-colors p-2 hover:bg-white/5" aria-label="Voltar">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
-          </button>
-
           <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-3 group">
             <span class="font-black tracking-tighter text-lg md:text-xl uppercase italic">WINF™</span>
             <span class="hidden sm:flex items-center gap-2 px-2 py-0.5 border border-zinc-800 bg-white/5">
@@ -557,6 +553,7 @@
     const uf = w.customerState || '';
     const warrantyLabel = w.warrantyLabel || (w.warrantyPeriod === 'lifetime' ? 'Vitalícia' : 'Ativa');
     const expiry = w.expiryDate ? formatDateBR(w.expiryDate) : 'Sem expiração';
+    const orderRef = typeof w.serviceOrderRef === 'string' && /^[A-Z0-9_-]{1,24}$/.test(w.serviceOrderRef) ? w.serviceOrderRef : '';
 
     result.innerHTML = `
       <div id="print-area" class="result-paper bg-white text-black p-6 md:p-12 shadow-2xl relative overflow-hidden rise-in">
@@ -608,6 +605,10 @@
               <p class="text-[10px] font-bold text-black/40 uppercase tracking-widest mb-2">Expiração</p>
               <p class="font-bold text-sm md:text-base">${sanitizeText(expiry)}</p>
             </div>
+            ${orderRef ? `<div>
+              <p class="text-[10px] font-bold text-black/40 uppercase tracking-widest mb-2">Ordem de Serviço vinculada</p>
+              <p class="font-mono font-bold text-sm md:text-base">#${sanitizeText(orderRef)}</p>
+            </div>` : ''}
           </div>
 
           <div class="bg-gray-50 p-4 md:p-6 border border-gray-100 mb-8">
@@ -777,11 +778,6 @@ ${shareUrl}`);
     } catch (err) {
       if (err?.name !== 'AbortError') console.warn(err);
     }
-  }
-
-  function goBack() {
-    if (history.length > 1) history.back();
-    else location.href = '/';
   }
 
   // ==========================================================
