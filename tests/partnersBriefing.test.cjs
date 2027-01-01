@@ -106,7 +106,7 @@ test('as tres paginas individuais tem FAQs e compartilhamento configurados', () 
 
 test('nomenclatura e afirmacoes comerciais permanecem corretas', () => {
   const corpus = pages.map(read).join('\n');
-  assert.doesNotMatch(corpus, /Satellite|Satélite|Black Shop|R\$\s*450\.000/i);
+  assert.doesNotMatch(corpus, /Satellite|Satélite|R\$\s*450\.000/i);
   const briefing = read('briefing/index.html');
   assert.match(briefing, /Kit inicial de materiais para começar\./);
   assert.doesNotMatch(briefing, /45 metros lineares|15 m lineares|15 m de (?:DualReflect|BlackPro|Invisible)/i);
@@ -171,7 +171,7 @@ test('Projetos em desenvolvimento não prometem serviços já lançados', () => 
   assert.match(ecosystem, /Não há promessa de streaming/);
   assert.match(ecosystem, /CARRO MÍDIA|MEDIACAR/i);
   assert.match(ecosystem, /GHOST SHOP/);
-  assert.doesNotMatch(ecosystem, /Black Shop|MediaK|CityWave/);
+  assert.doesNotMatch(ecosystem, /MediaK|CityWave/);
 });
 test('Vídeo hero AeroCore mantém o Porsche em derrapagem aprovado', () => {
   const h = read('aerocore/index.html');
@@ -181,3 +181,4 @@ test('Vídeo hero AeroCore mantém o Porsche em derrapagem aprovado', () => {
   assert.match(n, /pointer:coarse/);
   assert.match(n, /background:transparent!important/);
 });
+

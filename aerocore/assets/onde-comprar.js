@@ -33,7 +33,7 @@
   const selectionBanner = document.getElementById('directory-selection-banner');
   const serviceField = document.querySelector('.directory-service-field');
   const networkNote = document.getElementById('directory-network-note');
-  let mode = location.hash === '#territorios' ? 'territorios' : 'ativas';
+  let mode = ['#territorios', '#vitrine-territorios'].includes(location.hash) ? 'territorios' : 'ativas';
   const initialCount = () => window.matchMedia('(max-width: 680px)').matches ? 4 : 6;
   const batchCount = 6;
   let visibleLimit = initialCount();
@@ -141,7 +141,7 @@
     more.setAttribute('aria-expanded', String(visibleLimit > initialCount()));
     less.setAttribute('aria-expanded', String(visibleLimit > initialCount()));
     count.textContent = mode === 'ativas'
-      ? (matched.length + extraMatched.length) + ' cidades com atendimento WINF'
+      ? (matched.length + extraMatched.length) + (matched.length + extraMatched.length === 1 ? ' cidade com atendimento WINF' : ' cidades com atendimento WINF')
       : matched.length + (matched.length === 1 ? ' cidade na vitrine de expansão' : ' cidades na vitrine de expansão');
     networkNote.hidden = mode !== 'ativas';
     networkNote.textContent = 'Atendimento e agenda sujeitos à confirmação';
@@ -201,7 +201,7 @@
     window.open('https://wa.me/5513981113001?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#territorios') { mode = 'territorios'; render(); }
+    if (['#territorios', '#vitrine-territorios'].includes(location.hash)) { mode = 'territorios'; render(); }
   });
   render();
 })();
