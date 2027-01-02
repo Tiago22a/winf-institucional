@@ -2958,6 +2958,14 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
 <meta name="twitter:image" content="https://winf.com.br/images/og/winf-catalogo-1200x630-r2.jpg">
 <meta name="twitter:image:alt" content="Imagem editorial WINF™ para WINF™: ESCOLHA A SOLUÇÃO. CONHEÇA A TECNOLOGIA.. Fotografia ilustrativa.">
 <link rel="stylesheet" href="/css/winf-project.css">
+<style>
+.winf-catalog-collection{grid-column:1/-1;scroll-margin-top:145px;border-bottom:1px solid #444746;padding:24px 0 14px;margin-top:12px}
+.winf-catalog-collection h2{font:700 clamp(1.6rem,3vw,2.8rem)/1.12 Inter,Arial,sans-serif;color:#fff;letter-spacing:-.035em;margin:0 0 8px}
+.winf-catalog-collection p{font-size:.875rem;color:#bdbfc4;line-height:1.5;margin:0}
+.winf-catalog-brands a:last-child{background:linear-gradient(145deg,#777c82,#22252b 70%)}
+.winf-mark--uvray{font-family:Inter,Arial,sans-serif;font-weight:500;letter-spacing:-.06em;text-transform:none}
+@media(min-width:1024px){.winf-catalog-brands{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
 </head>
 <body id="topo" class="winf-catalog-page min-h-screen flex flex-col selection:bg-zinc-500/30">
 <a class="winf-return-link" data-winf-return href="/" aria-label="Voltar ao início da seção"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"></path></svg></a>
@@ -2996,6 +3004,7 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
     <div class="winf-catalog-tabs" role="tablist" aria-label="Famílias do catálogo WINF">
       <button type="button" onclick="setCategory('all',true)" id="tab-all" role="tab" aria-selected="true">TODAS AS MARCAS</button>
       <button type="button" onclick="setCategory('arch',true)" id="tab-arch" role="tab" aria-selected="false">WINF SELECT</button>
+      <button type="button" onclick="setCategory('uvray',true)" id="tab-uvray" role="tab" aria-selected="false">Uv Ray™</button>
       <button type="button" onclick="setCategory('aerocore',true)" id="tab-aerocore" role="tab" aria-selected="false">AEROCORE</button>
       <button type="button" onclick="setCategory('neoskin',true)" id="tab-neoskin" role="tab" aria-selected="false">NEOSKIN</button>
       <button type="button" onclick="setCategory('ceramic',true)" id="tab-ceramic" role="tab" aria-selected="false">CERAMIC ARMORING</button>
@@ -3014,7 +3023,7 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
         <span id="division-label">WINF™ / UNIVERSO DE TECNOLOGIAS</span>
       </div>
       <h1 id="hero-title" class="winf-catalog-hero-all text-4xl md:text-7xl font-extralight tracking-tight leading-[1.1] mb-8">
-        UMA MARCA.<br><span class="font-medium">MUITAS POSSIBILIDADES.</span>
+        UM ECOSSISTEMA.<br><span class="font-medium">MUITAS POSSIBILIDADES.</span>
       </h1>
       <div id="hero-desc" class="text-base md:text-xl font-light leading-relaxed max-w-2xl text-white/40">
         <p>Arquitetura e mobilidade no mesmo catálogo. Conheça as linhas, suas páginas ou detalhes de consulta. O WhatsApp acompanha a unidade de origem.</p>
@@ -3034,7 +3043,7 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
 <li><a href="/dual-reflect/">DualReflect™</a> Acabamento espelhado para privacidade diurna</li>
 <li><a href="/blackpro/">BlackPro™</a> Película fumê para reduzir a claridade</li>
 <li><a href="/catalogo/#spectre-lifetime">Spectre™</a> Controle térmico de ultraluxo da divisão AeroCore™</li></ul>
-<p id="winf-catalog-new-lines"><strong>Novas linhas WINF Select™ em homologação:</strong> <a href="/catalogo/?linha=arch#select-blackcore">BlackCore™ by AeroCore™</a> · <a href="/catalogo/?linha=arch#select-white-matter">White Matter™</a> · <a href="/catalogo/?linha=arch#select-white-solid">White Solid™</a> · <a href="/catalogo/?linha=arch#select-black-solid">Black Solid™</a> · <a href="/catalogo/?linha=arch#select-deco">Deco™</a>. Consulte acabamento, ficha técnica, disponibilidade e garantia. As amostras de cor são ilustrativas.</p>
+<p id="winf-catalog-new-lines"><strong>WINF Select™ by AeroCore™:</strong> <a href="/catalogo/?linha=arch#select-blackcore">Obsidian™</a>. <strong>WINF Select™ Deco™:</strong> <a href="/catalogo/?linha=arch#select-deco">ver coleção decorativa</a> — White Matter™, White Solid™, Black Solid™, MiniBlind &amp; Venetian™. Novas linhas sob consulta; amostras ilustrativas.</p><p id="winf-catalog-uvray-link"><strong>Uv Ray™</strong> — <a href="/catalogo/?linha=uvray">Conheça a nova marca de películas</a>. Controle solar inteligente e opções acessíveis, em desenvolvimento.</p>
 <p><a href="https://wa.me/5513981113001?text=Ol%C3%A1!%20Gostaria%20de%20uma%20avalia%C3%A7%C3%A3o%20para%20meu%20im%C3%B3vel.">Enviar fotos e medidas à Central WINF™ ↗</a></p>
 <div id="spectre-lifetime">
 <details open><summary>Spectre™ Lifetime · Programa em desenvolvimento</summary>
@@ -3071,7 +3080,7 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
       <p class="winf-catalog-members">Produtos profissionais WINF são especificados e aplicados por unidades e profissionais autorizados. Para conhecer a solução ideal, solicite atendimento WINF.</p>
     </div>
   </section>
-<section id="catalogo-navegacao" aria-labelledby="winf-catalog-nav-title"><span class="winf-catalog-overline">CATÁLOGO OFICIAL WINF™ / TECNOLOGIAS</span><h2 id="winf-catalog-nav-title">Encontre sua solução.<br>Conheça cada marca.</h2><p>Navegue pelos produtos e clique em cada card para abrir a página daquela película ou proteção. O catálogo é público e informativo; compras e abastecimento profissional são realizados apenas nos ambientes autorizados da WINF.</p><div class="winf-catalog-division-actions"><button type="button" data-winf-category="arch">VER PELÍCULAS ARQUITETÔNICAS ↓</button><button type="button" data-winf-category="all">EXPLORAR TODAS AS TECNOLOGIAS ↓</button></div><nav class="winf-catalog-brands" aria-label="Conheça as páginas das marcas WINF"><a href="/aerocore/winf-select/"><small>01 / GLASS + HOME</small><span class="winf-mark winf-mark--select"><img src="/winf-logo.svg" alt="WINF™" width="94" height="31" loading="lazy" decoding="async"><span class="winf-mark-select-label">SELECT<sup>™</sup></span></span><em>ARQUITETURA / VER PÁGINA ↗</em></a><a href="/aerocore/"><small>02 / PERFORMANCE</small><span class="winf-mark winf-mark--aerocore">AEROCORE<sup>™</sup></span><em>PELÍCULAS AUTOMOTIVAS ↗</em></a><a href="/aerocore/neoskin/"><small>03 / PAINT PROTECTION</small><span class="winf-mark winf-mark--neoskin">NEOSKIN<sup>™</sup></span><em>PROTEÇÃO DE PINTURA ↗</em></a><a href="/aerocore/ceramic-armoring/"><small>04 / CERAMIC PROTECTION</small><span class="winf-mark winf-mark--ceramic">CERAMIC ARMORING<sup>™</sup></span><em>REVESTIMENTO CERÂMICO ↗</em></a></nav><p class="winf-cat-context">Santos/SP: <a href="/pelicula-de-controle-solar-santos-sp/#orcamento" style="text-decoration:underline;text-underline-offset:4px">solicitar orçamento local ↗</a> · <a href="/onde-comprar/" style="text-decoration:underline;text-underline-offset:4px">encontrar minha cidade ↗</a></p></section>
+<section id="catalogo-navegacao" aria-labelledby="winf-catalog-nav-title"><span class="winf-catalog-overline">CATÁLOGO OFICIAL WINF™ / TECNOLOGIAS</span><h2 id="winf-catalog-nav-title">Encontre sua solução.<br>Conheça cada marca.</h2><p>Navegue pelos produtos e clique em cada card para abrir a página daquela película ou proteção. O catálogo é público e informativo; compras e abastecimento profissional são realizados apenas nos ambientes autorizados da WINF.</p><div class="winf-catalog-division-actions"><button type="button" data-winf-category="arch">VER PELÍCULAS ARQUITETÔNICAS ↓</button><button type="button" data-winf-category="all">EXPLORAR TODAS AS TECNOLOGIAS ↓</button></div><nav class="winf-catalog-brands" aria-label="Conheça as páginas das marcas WINF"><a href="/aerocore/winf-select/"><small>01 / GLASS + HOME</small><span class="winf-mark winf-mark--select"><img src="/winf-logo.svg" alt="WINF™" width="94" height="31" loading="lazy" decoding="async"><span class="winf-mark-select-label">SELECT<sup>™</sup></span></span><em>ARQUITETURA / VER PÁGINA ↗</em></a><a href="/aerocore/"><small>02 / PERFORMANCE</small><span class="winf-mark winf-mark--aerocore">AEROCORE<sup>™</sup></span><em>PELÍCULAS AUTOMOTIVAS ↗</em></a><a href="/aerocore/neoskin/"><small>03 / PAINT PROTECTION</small><span class="winf-mark winf-mark--neoskin">NEOSKIN<sup>™</sup></span><em>PROTEÇÃO DE PINTURA ↗</em></a><a href="/aerocore/ceramic-armoring/"><small>04 / CERAMIC PROTECTION</small><span class="winf-mark winf-mark--ceramic">CERAMIC ARMORING<sup>™</sup></span><em>REVESTIMENTO CERÂMICO ↗</em></a><a href="/catalogo/?linha=uvray"><small>05 / SOLAR CONTROL</small><span class="winf-mark winf-mark--uvray">Uv Ray<sup>™</sup></span><em>INTELLIGENT SOLAR CONTROL ↗</em></a></nav><p class="winf-cat-context">Santos/SP: <a href="/pelicula-de-controle-solar-santos-sp/#orcamento" style="text-decoration:underline;text-underline-offset:4px">solicitar orçamento local ↗</a> · <a href="/onde-comprar/" style="text-decoration:underline;text-underline-offset:4px">encontrar minha cidade ↗</a></p></section>
 
 <section id="catalogo-produtos" class="relative z-10 pb-32 px-6 md:px-12 w-full max-w-7xl mx-auto flex-1">
     <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"></div>
@@ -3250,7 +3259,8 @@ const PRODUCT_CATALOG = [
     image: '/images/invisible-poster-1.webp',
     shortDescription: 'Proteção solar e UV sem escurecer o vidro, preservando a leitura cromática original da fachada.',
     fullDescription: 'Tecnologia Nano Cerâmica não metalizada, 100% dielétrica e sem interferência em sinais eletrônicos. Indicada para fachadas com regras rígidas de preservação estética.',
-    keyMetrics: { ir: '94%', uv: '99,9%', tser: '62%', warranty: '10 Anos' },
+    keyMetrics: { ir: '94%', uv: '99,9%', tser: '62%', warranty: '10 anos vigentes' },
+    warrantyProposal: '15 anos em avaliação para novas contratações',
     benefits: [
       { title: 'Clareza Óptica', description: 'Transmissão de 70% de luz, sem alteração perceptível da aparência do vidro.', icon: 'Eye' },
       { title: 'Zero Interferência', description: 'Construção 100% dielétrica, sem impacto em sinais Wi-Fi, GPS ou celular.', icon: 'Shield' }
@@ -3312,6 +3322,7 @@ const PRODUCT_CATALOG = [
   },
   {
     id: 'select-miniblind-venetian',
+    collection: 'deco',
     name: 'WINF™ Miniblind & Venetian®',
     subname: 'Película Decorativa | Efeito Persiana',
     badge: 'PRIVACIDADE DECORATIVA',
@@ -3331,12 +3342,12 @@ const PRODUCT_CATALOG = [
   // Novas linhas: disponibilizar consulta sem anunciar desempenho, disponibilidade ou garantia não homologados.
   {
   "id": "select-blackcore",
-  "name": "WINF Select™ BlackCore™",
-  "subname": "By AeroCore™ | Nano cerâmica Black",
+  "name": "Obsidian™",
+  "subname": "WINF Select™ by AeroCore™ | Nano cerâmica Black",
   "badge": "EM HOMOLOGAÇÃO",
   "preview": "linear-gradient(120deg,#111827 12%,#263a50 44%,#0a1018 85%)",
-  "shortDescription": "Linha premium selecionada da tecnologia AeroCore™ para arquitetura, com proposta de exterior escuro, visão interna clara e conforto térmico elevado.",
-  "fullDescription": "BlackCore™ é a seleção arquitetônica premium by AeroCore™, distinta da BlackPro™. A proposta combina acabamento externo escuro, visibilidade de dentro para fora e controle solar avançado. A privacidade depende da iluminação e do tipo de vidro. Composição, desempenho, variantes e compatibilidade estão em homologação. O programa de garantia vitalícia é uma proposta sujeita a condições contratuais e confirmação técnica.",
+  "shortDescription": "Linha premium selecionada da tecnologia AeroCore™ para arquitetura, com proposta de exterior escuro e discreto, visão interna especialmente clara e conforto térmico elevado.",
+  "fullDescription": "Obsidian™ é uma película da divisão AeroCore™, selecionada para uso arquitetônico na coleção WINF Select™ by AeroCore™, distinta da BlackPro™. A proposta combina acabamento externo escuro, visibilidade de dentro para fora e controle solar avançado. A privacidade depende da iluminação e do tipo de vidro. Composição, desempenho, variantes e compatibilidade estão em homologação. O programa de garantia vitalícia é uma proposta sujeita a condições contratuais e confirmação técnica.",
   "material": "Nano cerâmica Black (a confirmar)",
   "benefits": [
     {
@@ -3375,6 +3386,7 @@ const PRODUCT_CATALOG = [
 },
   {
   "id": "select-white-matter",
+  "collection": "deco",
   "name": "WINF Select™ White Matter™",
   "subname": "Película jateada | Branca leitosa",
   "badge": "EM HOMOLOGAÇÃO",
@@ -3414,6 +3426,7 @@ const PRODUCT_CATALOG = [
 },
   {
   "id": "select-white-solid",
+  "collection": "deco",
   "name": "WINF Select™ White Solid™",
   "subname": "Película branca | Acabamento opaco",
   "badge": "EM HOMOLOGAÇÃO",
@@ -3453,12 +3466,13 @@ const PRODUCT_CATALOG = [
 },
   {
   "id": "select-black-solid",
+  "collection": "deco",
   "name": "WINF Select™ Black Solid™",
   "subname": "Película preta | Acabamento opaco",
   "badge": "EM HOMOLOGAÇÃO",
   "preview": "linear-gradient(135deg,#25272b,#090a0c 65%,#17191d)",
   "shortDescription": "Proposta de acabamento preto sólido para cobertura visual e composição de superfícies de vidro.",
-  "fullDescription": "Black Solid™ é uma proposta de acabamento preto opaco, diferente de BlackPro™ e BlackCore™, que buscam manter alguma visibilidade através do vidro. A escolha deve considerar os efeitos da absorção solar, a compatibilidade térmica do vidro, disponibilidade, opacidade real e condições de garantia.",
+  "fullDescription": "Black Solid™ é uma proposta de acabamento preto opaco, diferente de BlackPro™ e Obsidian™, que buscam manter alguma visibilidade através do vidro. A escolha deve considerar os efeitos da absorção solar, a compatibilidade térmica do vidro, disponibilidade, opacidade real e condições de garantia.",
   "material": "Película opaca preta (a confirmar)",
   "benefits": [
     {
@@ -3490,29 +3504,18 @@ const PRODUCT_CATALOG = [
     "glareReduction": "A confirmar"
   }
 },
-  {
-  "id": "select-deco",
-  "name": "WINF Select™ Deco™",
-  "subname": "Coleção decorativa | Design e privacidade",
-  "badge": "COLEÇÃO EM DESENVOLVIMENTO",
-  "preview": "repeating-linear-gradient(125deg,#aab8c1 0 14px,#dce2e5 14px 25px,#737f8b 25px 29px)",
-  "shortDescription": "Coleção de acabamentos decorativos para organizar a luz e a visibilidade: faixas, efeitos jateados e padrões a selecionar.",
-  "fullDescription": "Deco™ organiza a proposta da coleção decorativa WINF Select™. MiniBlind & Venetian™ já consta do catálogo; novas opções de faixas, texturas, padrões geométricos e degradês são propostas sujeitas a seleção, disponibilidade e homologação. A finalidade principal é visual e decorativa, não uma promessa de desempenho térmico.",
-  "material": "Acabamentos decorativos (a confirmar)",
-  "benefits": [
-    {
-      "title": "Design arquitetônico",
-      "description": "Composições para divisórias, vitrines e ambientes residenciais.",
-      "icon": "Eye"
-    },
-    {
-      "title": "Consultoria de acabamento",
-      "description": "Escolha conforme amostra, iluminação e projeto.",
-      "icon": "Sun"
-    }
-  ],
-  "category": "arch",
-  "line": "select",
+  // Uv Ray™: marca independente para faixa de preço acessível; nomenclaturas e ofertas em desenvolvimento.
+{
+  "id": "uvray-yao",
+  "name": "Uv Ray™ YAO™ 曜",
+  "subname": "Controle solar | Acabamento refletivo",
+  "badge": "LINHA EM DESENVOLVIMENTO",
+  "preview": "linear-gradient(135deg,#677785,#d6dee3 48%,#7d8b98)",
+  "shortDescription": "Proposta de película refletiva para controle solar e acabamento arquitetônico.",
+  "fullDescription": "YAO™ é a proposta Uv Ray™ para controle solar refletivo. Consulte a amostra, a tonalidade, a compatibilidade com o vidro e os indicadores de desempenho quando homologados. Disponibilidade, composição, especificações e garantia sob consulta.",
+  "material": "A confirmar",
+  "category": "uvray",
+  "line": "uvray",
   "catalogOnly": true,
   "keyMetrics": {
     "ir": "A confirmar",
@@ -3520,12 +3523,153 @@ const PRODUCT_CATALOG = [
     "tser": "A confirmar",
     "warranty": "A confirmar"
   },
+  "benefits": [],
   "specs": {
     "vlt": "A confirmar",
     "irer": "A confirmar",
     "tsr": "A confirmar",
     "thickness": "A confirmar",
-    "material": "Acabamentos decorativos (a confirmar)",
+    "material": "A confirmar",
+    "glareReduction": "A confirmar"
+  }
+},
+{
+  "id": "uvray-qing",
+  "name": "Uv Ray™ QING™ 晴",
+  "subname": "Controle solar | Transparente",
+  "badge": "LINHA EM DESENVOLVIMENTO",
+  "preview": "linear-gradient(135deg,#d2dce2,#f4f7f8 50%,#cbdbe4)",
+  "shortDescription": "Proposta de película transparente para projetos que valorizam a luz natural.",
+  "fullDescription": "QING™ integra a coleção Uv Ray™ voltada à preservação da luminosidade e ao conforto. A transparência e o desempenho térmico serão definidos mediante homologação. Disponibilidade, composição, especificações e garantia sob consulta.",
+  "material": "A confirmar",
+  "category": "uvray",
+  "line": "uvray",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "benefits": [],
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "A confirmar",
+    "glareReduction": "A confirmar"
+  }
+},
+{
+  "id": "uvray-ying",
+  "name": "Uv Ray™ YING™ 影",
+  "subname": "Controle solar | Fumê",
+  "badge": "LINHA EM DESENVOLVIMENTO",
+  "preview": "linear-gradient(135deg,#58636f,#30363d 52%,#858c94)",
+  "shortDescription": "Proposta de acabamento fumê para compor a luminosidade e a privacidade visual.",
+  "fullDescription": "YING™ é a proposta fumê da Uv Ray™. A privacidade depende da tonalidade escolhida, do vidro e das condições de iluminação interna e externa. Disponibilidade, composição, especificações e garantia sob consulta.",
+  "material": "A confirmar",
+  "category": "uvray",
+  "line": "uvray",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "benefits": [],
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "A confirmar",
+    "glareReduction": "A confirmar"
+  }
+},
+{
+  "id": "uvray-xuan",
+  "name": "Uv Ray™ XUAN™ 玄",
+  "subname": "Controle solar | Escuro",
+  "badge": "LINHA EM DESENVOLVIMENTO",
+  "preview": "linear-gradient(135deg,#252a32,#0b0e13 55%,#333c46)",
+  "shortDescription": "Proposta de acabamento escuro para uma presença visual discreta.",
+  "fullDescription": "XUAN™ é a proposta de tonalidade escura da Uv Ray™, sujeita à seleção de amostra, homologação e avaliação da compatibilidade térmica com cada vidro. Disponibilidade, composição, especificações e garantia sob consulta.",
+  "material": "A confirmar",
+  "category": "uvray",
+  "line": "uvray",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "benefits": [],
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "A confirmar",
+    "glareReduction": "A confirmar"
+  }
+},
+{
+  "id": "uvray-jing",
+  "name": "Uv Ray™ JING™ 境",
+  "subname": "Coleção decorativa | Arquitetura",
+  "badge": "LINHA EM DESENVOLVIMENTO",
+  "preview": "repeating-linear-gradient(125deg,#aab8c1 0 14px,#dce2e5 14px 25px,#737f8b 25px 29px)",
+  "shortDescription": "Proposta de coleção de acabamentos decorativos para vidros e divisórias.",
+  "fullDescription": "JING™ reúne propostas decorativas para composição de ambientes. Os acabamentos, variantes e disponibilidade serão definidos na seleção da coleção. Disponibilidade, composição, especificações e garantia sob consulta.",
+  "material": "A confirmar",
+  "category": "uvray",
+  "line": "uvray",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "benefits": [],
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "A confirmar",
+    "glareReduction": "A confirmar"
+  }
+},
+{
+  "id": "uvray-hu",
+  "name": "Uv Ray™ HU™ 护",
+  "subname": "Proteção aplicada ao vidro | Avaliação técnica",
+  "badge": "LINHA EM DESENVOLVIMENTO",
+  "preview": "linear-gradient(135deg,#aeb9c4,#e4e9ed 55%,#7b8a97)",
+  "shortDescription": "Proposta de película de proteção para vidros, dependente de especificação técnica.",
+  "fullDescription": "HU™ é uma proposta de linha de proteção aplicada ao vidro. Qualquer capacidade de retenção de fragmentos, espessura ou resistência requer documentação técnica e avaliação do vidro, instalação e sistema de fixação. Não implica blindagem balística. Disponibilidade, composição, especificações e garantia sob consulta.",
+  "material": "A confirmar",
+  "category": "uvray",
+  "line": "uvray",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "benefits": [],
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "A confirmar",
     "glareReduction": "A confirmar"
   }
 },
@@ -3833,9 +3977,14 @@ const PRODUCT_CATALOG = [
 
 // Rótulos de divisão e hero por categoria (para manter o manifesto coerente ao trocar de aba)
 const CATEGORY_META = {
+  uvray: {
+    label: 'Uv Ray™ / Intelligent Solar Control',
+    title: 'Uv Ray™<br><span class="font-medium">Intelligent Solar Control.</span>',
+    desc: '<p>Controle solar inteligente, conforto e escolhas acessíveis para o seu ambiente. Coleções em desenvolvimento, com especificações, disponibilidade e condições sob consulta.</p>'
+  },
   all: {
     label: 'WINF™ / Universo de tecnologias',
-    title: 'UMA MARCA.<br><span class="font-medium">MUITAS POSSIBILIDADES.</span>',
+    title: 'UM ECOSSISTEMA.<br><span class="font-medium">MUITAS POSSIBILIDADES.</span>',
     desc: '<p>Arquitetura e mobilidade no mesmo catálogo. Conheça as linhas, suas páginas ou detalhes de consulta. O WhatsApp acompanha a unidade de origem.</p>'
   },
   arch: {
@@ -3888,7 +4037,7 @@ function getProductPage(p){
   };
   return paths[p.id] || '/catalogo/';
 }
-function newLinesMatch(hash){return PRODUCT_CATALOG.some(p=>p.catalogOnly&&'#'+p.id===hash);}
+function newLinesMatch(hash){return hash==='#select-deco'||PRODUCT_CATALOG.some(p=>(p.catalogOnly||p.collection==='deco')&&'#'+p.id===hash);}
 let sunIntensity = 85;
 let selectedFilmId = '';
 let toastTimer = null;
@@ -3897,7 +4046,7 @@ let toastTimer = null;
 document.addEventListener('DOMContentLoaded', () => {
   // A vitrine por família mantém o WhatsApp do território, assim como os cards dos produtos.
   if(CATALOG_ORIGIN || (/^55\d{10,11}$/.test(partnerParam))){
-    document.querySelectorAll('.winf-catalog-paths a[href],.winf-catalog-brands a[href],.winf-ghost-menu a[href],#winf-catalog-new-lines a[href]').forEach(anchor=>{
+    document.querySelectorAll('.winf-catalog-paths a[href],.winf-catalog-brands a[href],.winf-ghost-menu a[href],#winf-catalog-new-lines a[href],#winf-catalog-uvray-link a[href]').forEach(anchor=>{
       const target=new URL(anchor.getAttribute('href'),location.origin);
       if(CATALOG_ORIGIN)target.searchParams.set('origem',CATALOG_ORIGIN);
       if(/^55\d{10,11}$/.test(PRODUCT_PARTNER))target.searchParams.set('partner',PRODUCT_PARTNER);
@@ -3923,7 +4072,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contact.textContent = 'CENTRAL WINF™ · WHATSAPP ↗';
   }
   const requestedLine=urlParams.get('linha');
-  if (['all','arch','aerocore','neoskin','ceramic'].includes(requestedLine)) setCategory(requestedLine);
+  if (['all','arch','uvray','aerocore','neoskin','ceramic'].includes(requestedLine)) setCategory(requestedLine);
   else {setCategory('all');}
   populateFilmSelect();
   updateSimDisplay();
@@ -3943,14 +4092,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===================== CATEGORY =====================
 function setCategory(cat, scrollToProducts=false) {
-  if(!['all','arch','aerocore','neoskin','ceramic'].includes(cat)) return;
+  if(!['all','arch','uvray','aerocore','neoskin','ceramic'].includes(cat)) return;
   activeCategory = cat;
   selectedFilmId = '';
   const selectedLabFilm=document.getElementById('sim-film-select');
   if(selectedLabFilm)selectedLabFilm.value='';
 
   // tabs visual state
-  ['all', 'arch', 'aerocore', 'neoskin', 'ceramic'].forEach(c => {
+  ['all', 'arch', 'uvray', 'aerocore', 'neoskin', 'ceramic'].forEach(c => {
     const btn = document.getElementById(`tab-${c}`);
     if (!btn) return;
     btn.setAttribute('aria-selected',String(c===cat));
@@ -3987,9 +4136,24 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===================== GRID =====================
 function renderGrid() {
   const grid = document.getElementById('product-grid');
-  const products = PRODUCT_CATALOG.filter(matchesCurrentLine);
+  const entries = PRODUCT_CATALOG.filter(matchesCurrentLine);
+  const decoOrder=['select-white-matter','select-white-solid','select-black-solid','select-miniblind-venetian'];
+  const deco=entries.filter(p=>p.collection==='deco').sort((a,b)=>decoOrder.indexOf(a.id)-decoOrder.indexOf(b.id));
+  const products=entries.filter(p=>p.collection!=='deco'&&p.line!=='uvray');
+  const archEnd=products.findIndex(p=>p.category!=='arch');
+  if(deco.length)products.splice(archEnd<0?products.length:archEnd,0,...deco);
+  products.push(...entries.filter(p=>p.line==='uvray'));
+  const addCollectionHeading=(id,title,copy)=>{
+    const heading=document.createElement('div');
+    heading.id=id;
+    heading.className='winf-catalog-collection';
+    heading.innerHTML='<h2>'+title+'</h2><p>'+copy+'</p>';
+    grid.appendChild(heading);
+  };
   grid.innerHTML = '';
   products.forEach((product, idx) => {
+    if(product.collection==='deco'&&(idx===0||products[idx-1].collection!=='deco'))addCollectionHeading('select-deco','WINF Select™ Deco™','Acabamentos decorativos: White Matter™, White Solid™, Black Solid™, MiniBlind &amp; Venetian™.');
+    if(product.line==='uvray'&&(idx===0||products[idx-1].line!=='uvray'))addCollectionHeading('uvray-collection','Uv Ray™','INTELLIGENT SOLAR CONTROL · Coleções em desenvolvimento.');
     const card = document.createElement('div');
     card.className = 'product-card group cursor-pointer border border-[#444746] bg-[#131314] overflow-hidden flex flex-col relative';
     card.style.animationDelay = `${idx * 0.08}s`;
@@ -4007,7 +4171,7 @@ function renderGrid() {
         <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent"></div>
         ${product.catalogOnly?'<span class="absolute bottom-4 left-4 text-[10px] tracking-widest uppercase text-white">Amostra visual ilustrativa</span>':''}
         <div class="absolute top-4 left-4 right-4 flex justify-between items-start">
-          <div class="bg-[#131314]/70 backdrop-blur-md px-3 py-1.5 text-[10px] uppercase tracking-[.13em] font-bold text-white border border-[#444746]">${product.line==='aerocore'?'<img src="/aerocore/assets/ghost-symbol.png" alt="" aria-hidden="true" class="winf-catalog-ghost"> AEROCORE™ / GHOST':product.line==='neoskin'?'NEOSKIN™':product.line==='ceramic'?'CERAMIC ARMORING™':'WINF SELECT™'}${product.id==='aerocore-spectre'&&activeCategory==='arch'?' · CONVIDADA':product.id==='select-blackcore'?' BY AEROCORE™':''}</div>
+          <div class="bg-[#131314]/70 backdrop-blur-md px-3 py-1.5 text-[10px] uppercase tracking-[.13em] font-bold text-white border border-[#444746]">${product.line==='aerocore'?'<img src="/aerocore/assets/ghost-symbol.png" alt="" aria-hidden="true" class="winf-catalog-ghost"> AEROCORE™ / GHOST':product.line==='neoskin'?'NEOSKIN™':product.line==='ceramic'?'CERAMIC ARMORING™':product.line==='uvray'?'Uv Ray™':product.collection==='deco'?'WINF SELECT™ / DECO™':'WINF SELECT™'}${product.id==='aerocore-spectre'&&activeCategory==='arch'?' · CONVIDADA':product.id==='select-blackcore'?' BY AEROCORE™':''}</div>
           <button onclick="falarConsultorProduto(event,'${product.name}')" class="w-8 h-8 bg-[#131314]/60 backdrop-blur-md flex items-center justify-center border border-[#25D366]/40 hover:bg-[#25D366] hover:text-black transition-all text-[#25D366]">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.124 1.533 5.858L.057 23.857a.5.5 0 0 0 .608.608l6.001-1.476A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.861 0-3.607-.49-5.117-1.346l-.367-.214-3.803.934.953-3.803-.228-.374A9.97 9.97 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
           </button>
@@ -4021,7 +4185,7 @@ function renderGrid() {
         <div class="flex items-center justify-between mt-auto pt-6 border-t border-[#444746]">
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/40">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            ${product.keyMetrics.warranty}
+            <span>${product.keyMetrics.warranty}${product.warrantyProposal?`<small class="block mt-1 normal-case tracking-normal text-white/60">${product.warrantyProposal}</small>`:''}</span>
           </div>
           ${product.catalogOnly?'<button type="button" aria-haspopup="dialog" data-catalog-details class="card-cta text-[10px] uppercase font-bold tracking-[.12em] text-white">CONHECER A LINHA ↗</button>':`<a href="${productLink(product)}" onclick="event.stopPropagation()" class="card-cta text-[10px] uppercase font-bold tracking-[.12em] flex items-center gap-2 text-white">
             ABRIR PÁGINA <svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>`}
@@ -4040,7 +4204,7 @@ function populateFilmSelect() {
   const sel = document.getElementById('sim-film-select');
   if(!sel)return;
   sel.innerHTML = '<option value="">Selecione a Película...</option>';
-  const products = PRODUCT_CATALOG.filter(matchesCurrentLine);
+  const products = PRODUCT_CATALOG.filter(p=>!p.catalogOnly&&matchesCurrentLine(p));
   products.forEach(p => {
     const vlt = (p.specs.vlt.match(/\d+/) || ['?'])[0];
     const opt = document.createElement('option');
@@ -4334,7 +4498,7 @@ function shareAll() {
             <div class="whr-head">
               <div>
                 <p class="whr-eyebrow">WINF.inc® / MAPA DO ECOSSISTEMA</p>
-                <h2 id="whr-title">UMA MARCA.<br><span>MUITAS POSSIBILIDADES.</span></h2>
+                <h2 id="whr-title">UM ECOSSISTEMA.<br><span>MUITAS POSSIBILIDADES.</span></h2>
               </div>
               <p>Conheça nossas tecnologias de proteção, encontre atendimento e descubra a solução adequada para seu projeto.</p>
             </div>
