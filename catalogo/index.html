@@ -3017,7 +3017,7 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
         UMA MARCA.<br><span class="font-medium">MUITAS POSSIBILIDADES.</span>
       </h1>
       <div id="hero-desc" class="text-base md:text-xl font-light leading-relaxed max-w-2xl text-white/40">
-        <p>Arquitetura e mobilidade no mesmo catálogo. Escolha um produto para abrir sua página completa. O WhatsApp acompanha a unidade de origem.</p>
+        <p>Arquitetura e mobilidade no mesmo catálogo. Conheça as linhas, suas páginas ou detalhes de consulta. O WhatsApp acompanha a unidade de origem.</p>
       </div>
     </div>
     <div class="hidden lg:flex flex-col gap-4 items-center justify-center border border-[#444746] p-5 shrink-0 fade-up-delay2" aria-label="WINF™">
@@ -3034,6 +3034,7 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
 <li><a href="/dual-reflect/">DualReflect™</a> Acabamento espelhado para privacidade diurna</li>
 <li><a href="/blackpro/">BlackPro™</a> Película fumê para reduzir a claridade</li>
 <li><a href="/catalogo/#spectre-lifetime">Spectre™</a> Controle térmico de ultraluxo da divisão AeroCore™</li></ul>
+<p id="winf-catalog-new-lines"><strong>Novas linhas WINF Select™ em homologação:</strong> <a href="/catalogo/?linha=arch#select-blackcore">BlackCore™ by AeroCore™</a> · <a href="/catalogo/?linha=arch#select-white-matter">White Matter™</a> · <a href="/catalogo/?linha=arch#select-white-solid">White Solid™</a> · <a href="/catalogo/?linha=arch#select-black-solid">Black Solid™</a> · <a href="/catalogo/?linha=arch#select-deco">Deco™</a>. Consulte acabamento, ficha técnica, disponibilidade e garantia. As amostras de cor são ilustrativas.</p>
 <p><a href="https://wa.me/5513981113001?text=Ol%C3%A1!%20Gostaria%20de%20uma%20avalia%C3%A7%C3%A3o%20para%20meu%20im%C3%B3vel.">Enviar fotos e medidas à Central WINF™ ↗</a></p>
 <div id="spectre-lifetime">
 <details open><summary>Spectre™ Lifetime · Programa em desenvolvimento</summary>
@@ -3153,13 +3154,13 @@ body.winf-catalog-page #hero-title.winf-catalog-hero-all span{
   </div>
 
   <div id="spec-modal-backdrop" class="fixed inset-0 z-[200] bg-black/80 hidden items-center justify-center p-4 md:p-8" onclick="if(event.target===this) closeSpecModal()">
-    <div id="spec-modal-panel" class="w-full max-w-3xl max-h-[88vh] bg-[#131314] border border-[#444746] shadow-2xl flex flex-col overflow-hidden">
+    <div id="spec-modal-panel" role="dialog" aria-modal="true" aria-labelledby="spec-modal-name" class="w-full max-w-3xl max-h-[88vh] bg-[#131314] border border-[#444746] shadow-2xl flex flex-col overflow-hidden">
 
       <div class="relative h-[200px] md:h-[260px] shrink-0 overflow-hidden">
         <div id="spec-modal-image" class="absolute inset-0 bg-cover bg-center"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#131314] via-[#131314]/50 to-black/20"></div>
 
-        <button onclick="closeSpecModal()" class="absolute top-4 right-4 w-9 h-9 bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white z-10">
+        <button id="spec-modal-close" type="button" aria-label="Fechar detalhes do produto" onclick="closeSpecModal()" class="absolute top-4 right-4 w-9 h-9 bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white z-10">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
 
@@ -3326,6 +3327,208 @@ const PRODUCT_CATALOG = [
     ],
     specs: { vlt: 'N/A', irer: 'N/A', tsr: 'N/A', thickness: 'Traços 1,0cm / 0,5cm', material: 'Película Decorativa Jateada', glareReduction: 'N/A' }
   },
+
+  // Novas linhas: disponibilizar consulta sem anunciar desempenho, disponibilidade ou garantia não homologados.
+  {
+  "id": "select-blackcore",
+  "name": "WINF Select™ BlackCore™",
+  "subname": "By AeroCore™ | Nano cerâmica Black",
+  "badge": "EM HOMOLOGAÇÃO",
+  "preview": "linear-gradient(120deg,#111827 12%,#263a50 44%,#0a1018 85%)",
+  "shortDescription": "Linha premium selecionada da tecnologia AeroCore™ para arquitetura, com proposta de exterior escuro, visão interna clara e conforto térmico elevado.",
+  "fullDescription": "BlackCore™ é a seleção arquitetônica premium by AeroCore™, distinta da BlackPro™. A proposta combina acabamento externo escuro, visibilidade de dentro para fora e controle solar avançado. A privacidade depende da iluminação e do tipo de vidro. Composição, desempenho, variantes e compatibilidade estão em homologação. O programa de garantia vitalícia é uma proposta sujeita a condições contratuais e confirmação técnica.",
+  "material": "Nano cerâmica Black (a confirmar)",
+  "benefits": [
+    {
+      "title": "Acabamento externo escuro",
+      "description": "Estética discreta para projetos de alto padrão.",
+      "icon": "Eye"
+    },
+    {
+      "title": "Visão interna clara",
+      "description": "Objetivo de projeto; confirme a amostra no vidro e nas condições de iluminação.",
+      "icon": "Eye"
+    },
+    {
+      "title": "Conforto térmico",
+      "description": "Proposta de controle solar premium; indicadores dependem da ficha técnica.",
+      "icon": "Sun"
+    }
+  ],
+  "category": "arch",
+  "line": "select",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "Nano cerâmica Black (a confirmar)",
+    "glareReduction": "A confirmar"
+  }
+},
+  {
+  "id": "select-white-matter",
+  "name": "WINF Select™ White Matter™",
+  "subname": "Película jateada | Branca leitosa",
+  "badge": "EM HOMOLOGAÇÃO",
+  "preview": "linear-gradient(120deg,#aebac2,#eff2f3 46%,#c7cdd0 85%)",
+  "shortDescription": "Acabamento jateado branco leitoso para difundir a luz e reduzir a visibilidade, sem o efeito de uma superfície sólida.",
+  "fullDescription": "White Matter™ é a proposta da coleção para vidros com efeito jateado e aparência branca leitosa. Indicada para estudar divisórias, banheiros e ambientes que precisam de privacidade visual com luminosidade difusa. Silhuetas podem ser perceptíveis conforme distância e luz. Confirme amostra, disponibilidade, desempenho, aplicação e garantia.",
+  "material": "Película jateada (a confirmar)",
+  "benefits": [
+    {
+      "title": "Luz difusa",
+      "description": "Acabamento leitoso para compor a iluminação.",
+      "icon": "Sun"
+    },
+    {
+      "title": "Privacidade visual",
+      "description": "Reduz a nitidez da visão através do vidro.",
+      "icon": "Eye"
+    }
+  ],
+  "category": "arch",
+  "line": "select",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "Película jateada (a confirmar)",
+    "glareReduction": "A confirmar"
+  }
+},
+  {
+  "id": "select-white-solid",
+  "name": "WINF Select™ White Solid™",
+  "subname": "Película branca | Acabamento opaco",
+  "badge": "EM HOMOLOGAÇÃO",
+  "preview": "linear-gradient(135deg,#f6f7f7 5%,#e6e8ea 75%,#c7ccd3 100%)",
+  "shortDescription": "Proposta de acabamento branco uniforme e opaco para áreas que exigem cobertura visual.",
+  "fullDescription": "White Solid™ propõe cobertura visual opaca branca para projetos de arquitetura e design. Diferentemente da White Matter™, o objetivo é uma superfície sólida, não um vidro leitoso translúcido. Verificar opacidade real, incidência solar, compatibilidade com o vidro, disponibilidade e garantia mediante avaliação técnica.",
+  "material": "Película opaca branca (a confirmar)",
+  "benefits": [
+    {
+      "title": "Cobertura visual",
+      "description": "Acabamento de aparência branca uniforme.",
+      "icon": "Eye"
+    },
+    {
+      "title": "Composição arquitetônica",
+      "description": "Opção para divisórias e áreas de restrição visual.",
+      "icon": "Shield"
+    }
+  ],
+  "category": "arch",
+  "line": "select",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "Película opaca branca (a confirmar)",
+    "glareReduction": "A confirmar"
+  }
+},
+  {
+  "id": "select-black-solid",
+  "name": "WINF Select™ Black Solid™",
+  "subname": "Película preta | Acabamento opaco",
+  "badge": "EM HOMOLOGAÇÃO",
+  "preview": "linear-gradient(135deg,#25272b,#090a0c 65%,#17191d)",
+  "shortDescription": "Proposta de acabamento preto sólido para cobertura visual e composição de superfícies de vidro.",
+  "fullDescription": "Black Solid™ é uma proposta de acabamento preto opaco, diferente de BlackPro™ e BlackCore™, que buscam manter alguma visibilidade através do vidro. A escolha deve considerar os efeitos da absorção solar, a compatibilidade térmica do vidro, disponibilidade, opacidade real e condições de garantia.",
+  "material": "Película opaca preta (a confirmar)",
+  "benefits": [
+    {
+      "title": "Acabamento preto sólido",
+      "description": "Composição arquitetônica sóbria e uniforme.",
+      "icon": "Eye"
+    },
+    {
+      "title": "Avaliação técnica",
+      "description": "Especialmente importante para superfícies expostas ao sol.",
+      "icon": "Sun"
+    }
+  ],
+  "category": "arch",
+  "line": "select",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "Película opaca preta (a confirmar)",
+    "glareReduction": "A confirmar"
+  }
+},
+  {
+  "id": "select-deco",
+  "name": "WINF Select™ Deco™",
+  "subname": "Coleção decorativa | Design e privacidade",
+  "badge": "COLEÇÃO EM DESENVOLVIMENTO",
+  "preview": "repeating-linear-gradient(125deg,#aab8c1 0 14px,#dce2e5 14px 25px,#737f8b 25px 29px)",
+  "shortDescription": "Coleção de acabamentos decorativos para organizar a luz e a visibilidade: faixas, efeitos jateados e padrões a selecionar.",
+  "fullDescription": "Deco™ organiza a proposta da coleção decorativa WINF Select™. MiniBlind & Venetian™ já consta do catálogo; novas opções de faixas, texturas, padrões geométricos e degradês são propostas sujeitas a seleção, disponibilidade e homologação. A finalidade principal é visual e decorativa, não uma promessa de desempenho térmico.",
+  "material": "Acabamentos decorativos (a confirmar)",
+  "benefits": [
+    {
+      "title": "Design arquitetônico",
+      "description": "Composições para divisórias, vitrines e ambientes residenciais.",
+      "icon": "Eye"
+    },
+    {
+      "title": "Consultoria de acabamento",
+      "description": "Escolha conforme amostra, iluminação e projeto.",
+      "icon": "Sun"
+    }
+  ],
+  "category": "arch",
+  "line": "select",
+  "catalogOnly": true,
+  "keyMetrics": {
+    "ir": "A confirmar",
+    "uv": "A confirmar",
+    "tser": "A confirmar",
+    "warranty": "A confirmar"
+  },
+  "specs": {
+    "vlt": "A confirmar",
+    "irer": "A confirmar",
+    "tsr": "A confirmar",
+    "thickness": "A confirmar",
+    "material": "Acabamentos decorativos (a confirmar)",
+    "glareReduction": "A confirmar"
+  }
+},
 
   // ==========================================
   // AEROCORE™ WINDOWFILM (AUTOMOTIVA)
@@ -3633,7 +3836,7 @@ const CATEGORY_META = {
   all: {
     label: 'WINF™ / Universo de tecnologias',
     title: 'UMA MARCA.<br><span class="font-medium">MUITAS POSSIBILIDADES.</span>',
-    desc: '<p>Arquitetura e mobilidade no mesmo catálogo. Escolha um produto para abrir sua página completa. O WhatsApp acompanha a unidade de origem.</p>'
+    desc: '<p>Arquitetura e mobilidade no mesmo catálogo. Conheça as linhas, suas páginas ou detalhes de consulta. O WhatsApp acompanha a unidade de origem.</p>'
   },
   arch: {
     label: 'WINF Select™ / Arquitetura',
@@ -3685,6 +3888,7 @@ function getProductPage(p){
   };
   return paths[p.id] || '/catalogo/';
 }
+function newLinesMatch(hash){return PRODUCT_CATALOG.some(p=>p.catalogOnly&&'#'+p.id===hash);}
 let sunIntensity = 85;
 let selectedFilmId = '';
 let toastTimer = null;
@@ -3693,7 +3897,7 @@ let toastTimer = null;
 document.addEventListener('DOMContentLoaded', () => {
   // A vitrine por família mantém o WhatsApp do território, assim como os cards dos produtos.
   if(CATALOG_ORIGIN || (/^55\d{10,11}$/.test(partnerParam))){
-    document.querySelectorAll('.winf-catalog-paths a[href],.winf-catalog-brands a[href],.winf-ghost-menu a[href]').forEach(anchor=>{
+    document.querySelectorAll('.winf-catalog-paths a[href],.winf-catalog-brands a[href],.winf-ghost-menu a[href],#winf-catalog-new-lines a[href]').forEach(anchor=>{
       const target=new URL(anchor.getAttribute('href'),location.origin);
       if(CATALOG_ORIGIN)target.searchParams.set('origem',CATALOG_ORIGIN);
       if(/^55\d{10,11}$/.test(PRODUCT_PARTNER))target.searchParams.set('partner',PRODUCT_PARTNER);
@@ -3723,9 +3927,17 @@ document.addEventListener('DOMContentLoaded', () => {
   else {setCategory('all');}
   populateFilmSelect();
   updateSimDisplay();
+  if(newLinesMatch(location.hash)) requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeSpecModal();
+    if (e.key==='Tab'&&currentSpecProductId) {
+      const focusables=Array.from(document.getElementById('spec-modal-panel').querySelectorAll('button:not([disabled]),a[href]'));
+      const first=focusables[0],last=focusables.at(-1);
+      if(!first)return;
+      if(e.shiftKey&&(document.activeElement===first||!focusables.includes(document.activeElement))){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&(document.activeElement===last||!focusables.includes(document.activeElement))){e.preventDefault();first.focus();}
+    }
   });
 });
 
@@ -3781,17 +3993,21 @@ function renderGrid() {
     const card = document.createElement('div');
     card.className = 'product-card group cursor-pointer border border-[#444746] bg-[#131314] overflow-hidden flex flex-col relative';
     card.style.animationDelay = `${idx * 0.08}s`;
-    card.setAttribute('role','link');
-    card.setAttribute('tabindex','0');
-    card.setAttribute('aria-label','Abrir página de '+product.name);
-    card.addEventListener('click', event => {if(event.target.closest('a,button'))return;window.location.assign(productLink(product));});
-    card.addEventListener('keydown', event => {if((event.key==='Enter'||event.key===' ')&&event.target===card){event.preventDefault();window.location.assign(productLink(product));}});
+    card.id=product.id;
+    card.style.scrollMarginTop='120px';
+    card.setAttribute('role',product.catalogOnly?'group':'link');
+    if(!product.catalogOnly)card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label',(product.catalogOnly?'Detalhes de consulta de ':'Abrir página de ')+product.name);
+    const open=()=>product.catalogOnly?openSpecModal(product.id):window.location.assign(productLink(product));
+    card.addEventListener('click', event => {if(event.target.closest('a,button'))return;open();});
+    if(!product.catalogOnly)card.addEventListener('keydown', event => {if((event.key==='Enter'||event.key===' ')&&event.target===card){event.preventDefault();open();}});
     card.innerHTML = `
       <div class="relative h-[300px] overflow-hidden">
-        <div class="card-img-inner absolute inset-0 bg-cover bg-center" style="background-image:url('${product.image}')"></div>
+        <div class="card-img-inner absolute inset-0 bg-cover bg-center" style="background-image:${product.catalogOnly?product.preview:`url('${product.image}')`}"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent"></div>
+        ${product.catalogOnly?'<span class="absolute bottom-4 left-4 text-[10px] tracking-widest uppercase text-white">Amostra visual ilustrativa</span>':''}
         <div class="absolute top-4 left-4 right-4 flex justify-between items-start">
-          <div class="bg-[#131314]/70 backdrop-blur-md px-3 py-1.5 text-[10px] uppercase tracking-[.13em] font-bold text-white border border-[#444746]">${product.line==='aerocore'?'<img src="/aerocore/assets/ghost-symbol.png" alt="" aria-hidden="true" class="winf-catalog-ghost"> AEROCORE™ / GHOST':product.line==='neoskin'?'NEOSKIN™':product.line==='ceramic'?'CERAMIC ARMORING™':'WINF SELECT™'}${product.id==='aerocore-spectre'&&activeCategory==='arch'?' · CONVIDADA':''}</div>
+          <div class="bg-[#131314]/70 backdrop-blur-md px-3 py-1.5 text-[10px] uppercase tracking-[.13em] font-bold text-white border border-[#444746]">${product.line==='aerocore'?'<img src="/aerocore/assets/ghost-symbol.png" alt="" aria-hidden="true" class="winf-catalog-ghost"> AEROCORE™ / GHOST':product.line==='neoskin'?'NEOSKIN™':product.line==='ceramic'?'CERAMIC ARMORING™':'WINF SELECT™'}${product.id==='aerocore-spectre'&&activeCategory==='arch'?' · CONVIDADA':product.id==='select-blackcore'?' BY AEROCORE™':''}</div>
           <button onclick="falarConsultorProduto(event,'${product.name}')" class="w-8 h-8 bg-[#131314]/60 backdrop-blur-md flex items-center justify-center border border-[#25D366]/40 hover:bg-[#25D366] hover:text-black transition-all text-[#25D366]">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.124 1.533 5.858L.057 23.857a.5.5 0 0 0 .608.608l6.001-1.476A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.861 0-3.607-.49-5.117-1.346l-.367-.214-3.803.934.953-3.803-.228-.374A9.97 9.97 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
           </button>
@@ -3807,14 +4023,14 @@ function renderGrid() {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             ${product.keyMetrics.warranty}
           </div>
-          <a href="${productLink(product)}" onclick="event.stopPropagation()" class="card-cta text-[10px] uppercase font-bold tracking-[.12em] flex items-center gap-2 text-white">
-            ABRIR PÁGINA <svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+          ${product.catalogOnly?'<button type="button" aria-haspopup="dialog" data-catalog-details class="card-cta text-[10px] uppercase font-bold tracking-[.12em] text-white">CONHECER A LINHA ↗</button>':`<a href="${productLink(product)}" onclick="event.stopPropagation()" class="card-cta text-[10px] uppercase font-bold tracking-[.12em] flex items-center gap-2 text-white">
+            ABRIR PÁGINA <svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>`}
         </div>
-        <a class="winf-catalog-deeplink" href="${productLink(product)}" onclick="event.stopPropagation()" aria-label="Conhecer a página oficial ${product.name}">CONHECER PÁGINA COMPLETA ↗</a>
+        ${product.catalogOnly?'<p class="text-xs text-white/60 mt-3">Disponibilidade, ficha técnica e condições sob consulta.</p>':`<a class="winf-catalog-deeplink" href="${productLink(product)}" onclick="event.stopPropagation()" aria-label="Conhecer a página oficial ${product.name}">CONHECER PÁGINA COMPLETA ↗</a>`}
         <div class="card-hover-line absolute bottom-0 left-0 h-[2px] text-white"></div>
       </div>
     `;
+    card.querySelector('[data-catalog-details]')?.addEventListener('click',event=>{event.stopPropagation();open();});
     grid.appendChild(card);
   });
 }
@@ -3855,7 +4071,7 @@ function populateFilmSelect() {
   const scene=document.getElementById('sim-model-select');
   if(!select||!scene)return;
   const mode=activeCategory==='aerocore'?'aerocore':'arch';
-  const products=PRODUCT_CATALOG.filter(p=>mode==='arch'?p.category==='arch':p.line==='aerocore');
+  const products=PRODUCT_CATALOG.filter(p=>!p.catalogOnly&&(mode==='arch'?p.category==='arch':p.line==='aerocore'));
   const lastFilm=select.value;
   select.replaceChildren(new Option('Selecione uma película...', ''));
   products.forEach(p=>select.add(new Option(p.name,p.id)));
@@ -3953,14 +4169,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 // ===================== MODAL DE ESPECIFICAÇÕES (vanilla JS) =====================
 let currentSpecProductId = null;
+let specModalPreviousFocus=null;
 
 function openSpecModal(productId) {
   const product = PRODUCT_CATALOG.find(p => p.id === productId);
   if (!product) return;
   currentSpecProductId = productId;
+  specModalPreviousFocus=document.activeElement;
 
   // Header
-  document.getElementById('spec-modal-image').style.backgroundImage = `url('${product.image}')`;
+  document.getElementById('spec-modal-image').style.backgroundImage = product.catalogOnly?product.preview:`url('${product.image}')`;
   document.getElementById('spec-modal-badge').textContent = product.badge;
   document.getElementById('spec-modal-name').textContent = product.name;
   document.getElementById('spec-modal-subname').textContent = product.subname;
@@ -4029,9 +4247,11 @@ function openSpecModal(productId) {
   backdrop.classList.add('is-open');
   panel.classList.add('is-open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('spec-modal-close')?.focus();
 }
 
 function closeSpecModal() {
+  if(!currentSpecProductId)return;
   const backdrop = document.getElementById('spec-modal-backdrop');
   const panel = document.getElementById('spec-modal-panel');
   backdrop.classList.remove('is-open');
@@ -4040,6 +4260,8 @@ function closeSpecModal() {
   backdrop.classList.add('hidden');
   document.body.style.overflow = '';
   currentSpecProductId = null;
+  specModalPreviousFocus?.focus();
+  specModalPreviousFocus=null;
 }
 
 // ===================== TOAST =====================
