@@ -147,39 +147,27 @@
     const info = document.querySelector('p');
     const slot = document.querySelector('time');
     const button = document.querySelector('#submit');
-    let connection;
-    async function firebase() {
-      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js');
-      const api = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
-      const db = api.getFirestore(initializeApp({
-        projectId: 'winf-auth',
-        apiKey: 'AIzaSyBs5nRf528evxnNQUIsxf8Ygrkzxi1KEv4',
-        appId: '1:218399040481:web:1f971f1a71a70812c728a0'
-      }, 'confirmar'));
-      return {db, api};
-    }
-    function connect() {
-      return connection ??= firebase().catch(error => {
-        connection = undefined;
-        throw error;
+    const endpoint = 'https://winf-node.onrender.com/api/agenda/confirmation/';
+    const credentials = {uid, day, time, token};
+    async function request(mode) {
+      const response = await fetch(endpoint + mode, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer',
+        body:JSON.stringify(credentials), signal:AbortSignal.timeout(15000)
       });
+      if ([400,404,410].includes(response.status)) throw Object.assign(Error('Link indisponível'),{invalid:true});
+      if (!response.ok) throw Error('Agenda indisponível');
+      return response.json();
     }
 
     const panel = document.querySelector('#quote');
     const brl = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'});
-    async function showQuote() {
-      const ref = new URLSearchParams(location.hash.slice(1));
-      if (!ref.has('id')) return;
+    function showQuote(q, attached) {
+      if (!attached) return;
       panel.hidden = false;
-      const id = ref.get('id'), uf = ref.get('uf') || '', city = ref.get('city') || '';
       try {
-        if (!/^[2-9A-HJKMNP-Z]{4}(-[2-9A-HJKMNP-Z]{4}){2}$/.test(id) ||
-            !/^[A-Z]{2}$/.test(uf) || !/^[a-z0-9-]{1,120}$/.test(city)) throw Error();
-        const {api, db} = await connect();
-        const snapshot = await api.getDoc(api.doc(db,'orcamentosPublicos',uf,city,id));
-        const q = snapshot.data();
-        if (!q || q.id !== id || q.licenseeUid !== uid || !Number.isFinite(q.totalAmount) ||
-            !Array.isArray(q.items) || !q.items.length) throw Error();
+        if (!q || !Number.isFinite(q.totalAmount) || !Array.isArray(q.items) || !q.items.length) throw Error();
+        const id = q.id;
         const details = document.createElement('details');
         const summary = document.createElement('summary');
         summary.textContent = 'Orçamento · ' + id;
@@ -225,38 +213,61 @@
       button.hidden = slot.hidden = true;
     }
 
+    async function confirm() {
+      button.disabled = true;
+      button.textContent = 'Confirmando…';
+      try {
+        const result = await request('confirm');
+        if (result.confirmed !== true) throw Error();
+        button.hidden = true;
+        document.body.classList.add('done');
+        heading.textContent = 'Presença confirmada';
+        info.textContent = 'Recebemos sua confirmação. Até lá!';
+      } catch (error) {
+        if (error.invalid) return unavailable();
+        info.textContent = 'Não foi possível confirmar. Confira sua conexão e tente novamente.';
+        button.textContent = 'Tentar novamente';
+        button.disabled = false;
+      }
+    }
+    async function preview() {
+      heading.textContent = 'Verificando agendamento';
+      info.textContent = 'Aguarde enquanto conferimos o link com a Central WINF.';
+      button.hidden = true;
+      slot.hidden = true;
+      panel.hidden = true;
+      try {
+        const result = await request('preview');
+        if (result.day !== day || result.time !== time) return unavailable();
+        heading.textContent = 'Confirme sua presença';
+        info.textContent = 'Confira a data e o horário. Se precisar remarcar, fale com quem enviou o link.';
+        slot.dateTime = day + 'T' + time;
+        document.querySelector('#weekday').textContent = date.toLocaleDateString('pt-BR', {weekday:'long'});
+        document.querySelector('#day').textContent = date.toLocaleDateString('pt-BR', {dateStyle:'long'});
+        document.querySelector('#hour').textContent = time;
+        button.hidden = slot.hidden = false;
+        button.disabled = false;
+        button.textContent = 'Confirmar presença';
+        button.onclick = confirm;
+        showQuote(result.quote, result.quoteAttached);
+      } catch (error) {
+        if (error.invalid) return unavailable();
+        heading.textContent = 'Não foi possível verificar';
+        info.textContent = 'Confira sua conexão e tente novamente.';
+        button.hidden = false;
+        button.disabled = false;
+        button.textContent = 'Tentar novamente';
+        button.onclick = preview;
+      }
+    }
     if (!/^[\w-]{1,128}$/.test(uid) || !/^[a-f0-9]{32}$/.test(token) ||
         !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day) ||
         !Number.isFinite(+date) || date.getDate() !== Number(day.slice(-2))) {
       unavailable();
     } else {
-      slot.dateTime = day + 'T' + time;
-      document.querySelector('#weekday').textContent = date.toLocaleDateString('pt-BR', {weekday:'long'});
-      document.querySelector('#day').textContent = date.toLocaleDateString('pt-BR', {dateStyle:'long'});
-      document.querySelector('#hour').textContent = time;
-      button.hidden = slot.hidden = false;
-      showQuote();
-      button.onclick = async () => {
-        button.disabled = true;
-        button.textContent = 'Confirmando…';
-        try {
-          const {db, api: {doc, updateDoc}} = await connect();
-          await updateDoc(doc(db, 'agenda', uid, 'dias', day), {
-            lastConfirmation: token,
-            ['confirmations.' + token]: {time, confirmed:true}
-          });
-          button.hidden = true;
-          document.body.classList.add('done');
-          heading.textContent = 'Presença confirmada';
-          info.textContent = 'Recebemos sua confirmação. Até lá!';
-        } catch (error) {
-          if (['permission-denied','not-found'].includes(error.code)) return unavailable();
-          info.textContent = 'Não foi possível confirmar. Confira sua conexão e tente novamente.';
-          button.textContent = 'Tentar novamente';
-          button.disabled = false;
-        }
-      };
+      void preview();
     }
   </script>
 </body>
 </html>
+
