@@ -1,0 +1,14 @@
+name: WINF — fechamento de auditoria pública
+on:
+  pull_request:
+    paths: ['partners/**','ghost-shop/**','aerocore/**','onde-comprar/**','confirmar/**','tests/closing-2026.test.cjs','.github/workflows/fechamento-auditoria.yml']
+  workflow_dispatch:
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/closing-2026.test.cjs
